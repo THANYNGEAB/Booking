@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -31,7 +32,14 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureDefaults(): void
     {
+        date_default_timezone_set('Asia/Phnom_Penh');
+
         Date::use(CarbonImmutable::class);
+
+        Carbon::macro('toLocalDate', function () {
+            /** @var Carbon $this */
+            return $this->setTimezone('Asia/Phnom_Penh')->format('Y-m-d');
+        });
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
