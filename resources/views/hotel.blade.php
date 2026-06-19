@@ -133,19 +133,6 @@ body {
   transform:scale(0.92) translateY(16px); transition:all .35s cubic-bezier(.16,1,.3,1);
 }
 #user-cancel-modal.show .ucm-box { transform:scale(1) translateY(0); }
-.ucm-icon { font-size:2.8rem; text-align:center; margin-bottom:10px; }
-.ucm-title { font-size:1.15rem; font-weight:900; color:var(--gold); text-align:center; margin-bottom:6px; font-family:'Plus Jakarta Sans',sans-serif; }
-.ucm-sub { font-size:0.82rem; color:var(--muted); text-align:center; margin-bottom:18px; font-family:'Kantumruy Pro',sans-serif; line-height:1.6; }
-.ucm-booking-info { background:rgba(245,166,35,0.06); border:1px solid rgba(245,166,35,0.15); border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:0.82rem; }
-.ucm-label { font-size:0.7rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; display:block; }
-.ucm-textarea { width:100%; padding:13px 15px; background:rgba(255,255,255,0.05); border:1.5px solid rgba(245,166,35,0.25); border-radius:12px; color:white; font-size:0.88rem; font-family:'Kantumruy Pro','Plus Jakarta Sans',sans-serif; resize:none; height:95px; outline:none; transition:all .2s; }
-.ucm-textarea:focus { border-color:var(--gold); box-shadow:0 0 0 4px rgba(245,166,35,0.1); }
-.ucm-textarea::placeholder { color:var(--muted); }
-.ucm-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
-.ucm-btn-back { padding:13px; border-radius:12px; background:rgba(255,255,255,0.07); color:var(--muted); border:1px solid rgba(255,255,255,0.1); font-size:0.88rem; font-weight:700; cursor:pointer; font-family:inherit; transition:all .2s; }
-.ucm-btn-back:hover { background:rgba(255,255,255,0.12); color:white; }
-.ucm-btn-send { padding:13px; border-radius:12px; background:var(--gold); color:var(--primary); border:none; font-size:0.88rem; font-weight:900; cursor:pointer; font-family:inherit; transition:all .2s; }
-.ucm-btn-send:hover { opacity:0.88; transform:translateY(-1px); }
 
 /* ─── ADMIN CANCEL REVIEW MODAL ─── */
 #admin-cancel-review-modal {
@@ -163,23 +150,8 @@ body {
   transform:scale(0.92) translateY(16px); transition:all .35s cubic-bezier(.16,1,.3,1);
 }
 #admin-cancel-review-modal.show .acrm-box { transform:scale(1) translateY(0); }
-.acrm-header { padding:22px 24px 16px; border-bottom:1px solid rgba(255,255,255,0.07); }
-.acrm-title { font-size:1.1rem; font-weight:900; color:var(--gold); font-family:'Plus Jakarta Sans',sans-serif; margin-bottom:4px; }
-.acrm-sub { font-size:0.8rem; color:var(--muted); font-family:'Kantumruy Pro',sans-serif; }
-.acrm-body { padding:20px 24px; }
-.acrm-user-reason { background:rgba(245,166,35,0.07); border:1px solid rgba(245,166,35,0.2); border-radius:12px; padding:14px 16px; margin-bottom:18px; }
-.acrm-user-reason-label { font-size:0.68rem; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
-.acrm-user-reason-text { font-size:0.88rem; color:rgba(255,255,255,0.9); font-family:'Kantumruy Pro',sans-serif; line-height:1.6; }
-.acrm-label { font-size:0.7rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; display:block; margin-top:14px; }
-.acrm-textarea { width:100%; padding:13px 15px; background:rgba(255,255,255,0.05); border:1.5px solid rgba(233,69,96,0.25); border-radius:12px; color:white; font-size:0.88rem; font-family:'Kantumruy Pro','Plus Jakarta Sans',sans-serif; resize:none; height:85px; outline:none; transition:all .2s; display:none; }
+.acrm-textarea { display:none; }
 .acrm-textarea.show { display:block; }
-.acrm-textarea:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(233,69,96,0.1); }
-.acrm-textarea::placeholder { color:var(--muted); }
-.acrm-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 24px 24px; margin-top:4px; }
-.acrm-btn-no { padding:13px; border-radius:12px; background:rgba(233,69,96,0.12); color:var(--accent); border:1px solid rgba(233,69,96,0.3); font-size:0.88rem; font-weight:800; cursor:pointer; font-family:inherit; transition:all .2s; }
-.acrm-btn-no:hover { background:rgba(233,69,96,0.25); }
-.acrm-btn-ok { padding:13px; border-radius:12px; background:var(--green); color:white; border:none; font-size:0.88rem; font-weight:900; cursor:pointer; font-family:inherit; transition:all .2s; }
-.acrm-btn-ok:hover { opacity:0.88; }
 
 /* Cancel Request badge in booking table */
 .cancel-req-badge { display:inline-flex; align-items:center; gap:5px; background:rgba(245,166,35,0.12); color:var(--gold); border:1px solid rgba(245,166,35,0.3); border-radius:20px; padding:3px 10px; font-size:0.68rem; font-weight:800; margin-top:4px; cursor:pointer; }
@@ -201,19 +173,6 @@ body {
   transform:scale(0.92) translateY(16px); transition:all .35s cubic-bezier(.16,1,.3,1);
 }
 #cancel-reason-modal.show .crm-box { transform:scale(1) translateY(0); }
-.crm-icon { font-size:3rem; text-align:center; margin-bottom:12px; }
-.crm-title { font-size:1.2rem; font-weight:900; color:#f87171; text-align:center; margin-bottom:6px; font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif; }
-.crm-sub { font-size:0.82rem; color:var(--muted); text-align:center; margin-bottom:20px; font-family:'Kantumruy Pro',sans-serif; line-height:1.6; }
-.crm-booking-info { background:rgba(233,69,96,0.06); border:1px solid rgba(233,69,96,0.15); border-radius:12px; padding:14px 16px; margin-bottom:20px; font-size:0.82rem; }
-.crm-reason-label { font-size:0.72rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; font-family:inherit; display:block; }
-.crm-textarea { width:100%; padding:14px 16px; background:rgba(255,255,255,0.05); border:1.5px solid rgba(233,69,96,0.25); border-radius:12px; color:white; font-size:0.9rem; font-family:'Kantumruy Pro','Plus Jakarta Sans',sans-serif; resize:none; height:100px; outline:none; transition:all .2s; }
-.crm-textarea:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(233,69,96,0.12); }
-.crm-textarea::placeholder { color:var(--muted); }
-.crm-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
-.crm-btn-back { padding:14px; border-radius:12px; background:rgba(255,255,255,0.07); color:var(--muted); border:1px solid rgba(255,255,255,0.1); font-size:0.9rem; font-weight:700; cursor:pointer; font-family:inherit; transition:all .2s; }
-.crm-btn-back:hover { background:rgba(255,255,255,0.12); color:white; }
-.crm-btn-confirm { padding:14px; border-radius:12px; background:var(--accent); color:white; border:none; font-size:0.9rem; font-weight:800; cursor:pointer; font-family:inherit; transition:all .2s; }
-.crm-btn-confirm:hover { opacity:0.88; transform:translateY(-1px); }
 
 /* ─── ROOM MANAGEMENT MODAL ─── */
 #room-mgmt-modal {
@@ -225,22 +184,6 @@ body {
 #room-mgmt-modal.show { opacity:1; pointer-events:all; }
 .rmm-box { background:linear-gradient(145deg,#16213E,#0F3460); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:0; width:100%; max-width:500px; max-height:88vh; overflow-y:auto; box-shadow:0 32px 80px rgba(0,0,0,0.7); transform:scale(0.92) translateY(16px); transition:all .35s cubic-bezier(.16,1,.3,1); }
 #room-mgmt-modal.show .rmm-box { transform:scale(1) translateY(0); }
-.rmm-header { display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid rgba(255,255,255,0.07); position:sticky; top:0; background:linear-gradient(145deg,#16213E,#0F3460); border-radius:24px 24px 0 0; z-index:2; }
-.rmm-title { font-size:1.1rem; font-weight:900; font-family:'Plus Jakarta Sans',sans-serif; }
-.rmm-close { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); color:white; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; font-family:inherit; }
-.rmm-body { padding:24px; }
-.rmm-field { margin-bottom:16px; }
-.rmm-field label { display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; font-family:inherit; }
-.rmm-field input, .rmm-field select, .rmm-field textarea { width:100%; padding:12px 16px; background:rgba(255,255,255,0.05); border:1.5px solid rgba(255,255,255,0.1); border-radius:12px; color:white; font-size:0.9rem; font-family:inherit; outline:none; transition:all .2s; }
-.rmm-field input:focus, .rmm-field select:focus, .rmm-field textarea:focus { border-color:var(--teal); box-shadow:0 0 0 4px rgba(15,163,177,0.12); }
-.rmm-field input::placeholder, .rmm-field textarea::placeholder { color:var(--muted); }
-.rmm-field select option { background:var(--primary); }
-.rmm-field textarea { resize:none; height:70px; }
-.rmm-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.rmm-actions { display:flex; gap:10px; padding:0 24px 24px; }
-.rmm-btn-cancel { flex:1; padding:13px; border-radius:12px; background:rgba(255,255,255,0.07); color:var(--muted); border:1px solid rgba(255,255,255,0.1); font-weight:700; cursor:pointer; font-family:inherit; transition:all .2s; }
-.rmm-btn-save { flex:2; padding:13px; border-radius:12px; background:var(--teal); color:white; border:none; font-weight:800; cursor:pointer; font-family:inherit; transition:all .2s; }
-.rmm-btn-save:hover { opacity:0.88; }
 
 /* ─── BOOKING SECTION ─── */
 #booking::before {
@@ -450,11 +393,6 @@ tr:hover td { background:rgba(255,255,255,0.02); }
   overflow:hidden;
 }
 #confirm-dialog.show .cd-box { transform:scale(1) translateY(0); }
-.cd-top {
-  padding:28px 28px 20px;
-  text-align:center;
-  border-bottom:1px solid rgba(255,255,255,0.07);
-}
 .cd-icon-wrap {
   width:64px; height:64px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
@@ -469,22 +407,10 @@ tr:hover td { background:rgba(255,255,255,0.02); }
 }
 .cd-title.confirm-type { color:#4ade80; }
 .cd-title.cancel-type  { color:#f87171; }
-.cd-subtitle { font-size:0.85rem; color:var(--muted); font-family:'Kantumruy Pro',sans-serif; line-height:1.6; }
-.cd-booking-card {
-  margin:16px 0 0;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:12px; padding:14px 16px;
-  text-align:left;
-}
 .cd-booking-row { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.82rem; }
 .cd-booking-row:last-child { border-bottom:none; }
 .cd-booking-key { color:var(--muted); font-family:'Kantumruy Pro',sans-serif; }
 .cd-booking-val { font-weight:700; color:var(--white); }
-.cd-actions {
-  display:grid; grid-template-columns:1fr 1fr;
-  gap:0;
-}
 .cd-btn {
   padding:16px; font-size:0.95rem; font-weight:800;
   border:none; cursor:pointer; font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;
@@ -1394,22 +1320,22 @@ th, td { font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif; }
 <!-- ═══ AUTH MODAL ═══ -->
 <div class="modal-overlay" id="auth-modal">
   <div class="modal-box">
-    <div class="modal-title">🔑 Login / Register</div>
-    <div class="modal-sub" style="font-family:'Kantumruy Pro',sans-serif;">
+    <div class="text-[1.5rem] font-black mb-1.5" style="font-family:'Kantumruy Pro',sans-serif;">🔑 Login / Register</div>
+    <div class="text-[0.85rem] text-hotel-muted mb-7" style="font-family:'Kantumruy Pro',sans-serif;">
       🏨 Login ឬ Register ដើម្បីកក់បន្ទប់ · Login or create account to book
     </div>
-    <div class="modal-tabs">
-      <button class="modal-tab active" onclick="switchTab('login')">🔑 Login</button>
-      <button class="modal-tab" onclick="switchTab('register')">✏️ Register</button>
+    <div class="flex gap-1 bg-white/5 rounded-[12px] p-1 mb-6">
+      <button class="modal-tab flex-1 py-[10px] rounded-[10px] border-0 bg-transparent text-hotel-muted font-bold text-[0.88rem] cursor-pointer transition-all duration-200 active" style="font-family:inherit;" onclick="switchTab('login')">🔑 Login</button>
+      <button class="modal-tab flex-1 py-[10px] rounded-[10px] border-0 bg-transparent text-hotel-muted font-bold text-[0.88rem] cursor-pointer transition-all duration-200" style="font-family:inherit;" onclick="switchTab('register')">✏️ Register</button>
     </div>
 
     <!-- Login form -->
     <div id="form-login">
-      <div class="modal-field"><label>Email</label><input type="email" id="auth-email" placeholder="your@email.com" onkeydown="if(event.key==='Enter')doAuth()"></div>
-      <div class="modal-field"><label>Password</label><input type="password" id="auth-pass" placeholder="Password" onkeydown="if(event.key==='Enter')doAuth()"></div>
-      <button class="modal-btn" onclick="doAuth()">🔑 Login</button>
-      <div class="modal-demo-note">
-        <strong>🎓 Demo Credentials:</strong>
+      <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2">Email</label><input type="email" id="auth-email" placeholder="your@email.com" class="w-full px-[18px] py-[14px] bg-white/[0.06] border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.92rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-accent focus:shadow-[0_0_0_4px_rgba(233,69,96,0.12)]" onkeydown="if(event.key==='Enter')doAuth()"></div>
+      <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2">Password</label><input type="password" id="auth-pass" placeholder="Password" class="w-full px-[18px] py-[14px] bg-white/[0.06] border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.92rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-accent focus:shadow-[0_0_0_4px_rgba(233,69,96,0.12)]" onkeydown="if(event.key==='Enter')doAuth()"></div>
+      <button class="w-full py-[15px] rounded-[12px] bg-hotel-accent text-white font-extrabold text-base border-0 cursor-pointer mt-2 transition-all duration-200 hover:opacity-[0.88] hover:-translate-y-px" style="font-family:inherit;" onclick="doAuth()">🔑 Login</button>
+      <div class="bg-[rgba(245,166,35,0.08)] border border-[rgba(245,166,35,0.2)] rounded-[12px] p-4 mt-5 text-[0.8rem] text-hotel-gold leading-[1.7]" style="font-family:'Kantumruy Pro',sans-serif;">
+        <strong class="block mb-1">🎓 Demo Credentials:</strong>
         👤 User: user@demo.com / 1234<br>
         🔐 Admin: admin@demo.com / admin<br>
         ឬ Register account ថ្មី (email ណាក៏បាន)
@@ -1418,15 +1344,15 @@ th, td { font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif; }
 
     <!-- Register form -->
     <div id="form-register" style="display:none;">
-      <div class="modal-field"><label>ឈ្មោះ / Name</label><input type="text" id="reg-name" placeholder="ឈ្មោះពេញ"></div>
-      <div class="modal-field"><label>Email</label><input type="email" id="reg-email" placeholder="your@email.com"></div>
-      <div class="modal-field"><label>Password</label><input type="password" id="reg-pass" placeholder="Password (min 4 chars)"></div>
-      <button class="modal-btn" onclick="doRegister()">✅ Register</button>
+      <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2">ឈ្មោះ / Name</label><input type="text" id="reg-name" placeholder="ឈ្មោះពេញ" class="w-full px-[18px] py-[14px] bg-white/[0.06] border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.92rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-accent focus:shadow-[0_0_0_4px_rgba(233,69,96,0.12)]"></div>
+      <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2">Email</label><input type="email" id="reg-email" placeholder="your@email.com" class="w-full px-[18px] py-[14px] bg-white/[0.06] border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.92rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-accent focus:shadow-[0_0_0_4px_rgba(233,69,96,0.12)]"></div>
+      <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2">Password</label><input type="password" id="reg-pass" placeholder="Password (min 4 chars)" class="w-full px-[18px] py-[14px] bg-white/[0.06] border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.92rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-accent focus:shadow-[0_0_0_4px_rgba(233,69,96,0.12)]"></div>
+      <button class="w-full py-[15px] rounded-[12px] bg-hotel-accent text-white font-extrabold text-base border-0 cursor-pointer mt-2 transition-all duration-200 hover:opacity-[0.88] hover:-translate-y-px" style="font-family:inherit;" onclick="doRegister()">✅ Register</button>
     </div>
 
-    <div class="modal-err" id="auth-err"></div>
-    <div style="margin-top:16px;text-align:center;">
-      <button onclick="closeAuth()" style="background:none;border:none;color:var(--muted);font-size:0.82rem;cursor:pointer;font-family:inherit;">✕ បិទ</button>
+    <div id="auth-err" class="bg-[rgba(233,69,96,0.1)] border border-[rgba(233,69,96,0.3)] rounded-[10px] px-3 py-3 text-hotel-accent text-[0.83rem] mt-3" style="display:none;font-family:'Kantumruy Pro',sans-serif;"></div>
+    <div class="mt-4 text-center">
+      <button onclick="closeAuth()" class="bg-transparent border-0 text-hotel-muted text-[0.82rem] cursor-pointer font-[inherit]">✕ បិទ</button>
     </div>
   </div>
 </div>
@@ -1456,13 +1382,13 @@ th, td { font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif; }
 <!-- ═══ CONFIRM DIALOG ═══ -->
 <div id="confirm-dialog">
   <div class="cd-box">
-    <div class="cd-top">
+    <div class="px-7 pt-7 pb-5 text-center border-b border-white/[0.07]">
       <div class="cd-icon-wrap" id="cd-icon-wrap">✅</div>
       <div class="cd-title" id="cd-title">Confirm Booking?</div>
-      <div class="cd-subtitle" id="cd-subtitle">សូមបញ្ជាក់ Action នេះ</div>
-      <div class="cd-booking-card" id="cd-booking-card"></div>
+      <div class="text-[0.85rem] text-hotel-muted leading-[1.6]" id="cd-subtitle" style="font-family:'Kantumruy Pro',sans-serif;">សូមបញ្ជាក់ Action នេះ</div>
+      <div class="mt-4 bg-white/[0.04] border border-white/[0.08] rounded-[12px] px-4 py-[14px] text-left" id="cd-booking-card"></div>
     </div>
-    <div class="cd-actions">
+    <div class="grid grid-cols-2">
       <button class="cd-btn cd-btn-cancel-action" onclick="closeConfirmDialog()">✕ ត្រឡប់ / Back</button>
       <button class="cd-btn cd-btn-confirm-yes" id="cd-yes-btn" onclick="">✅ យល់ព្រម / Yes</button>
     </div>
@@ -1474,15 +1400,15 @@ th, td { font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif; }
 <!-- ═══ USER CANCEL REQUEST MODAL ═══ -->
 <div id="user-cancel-modal">
   <div class="ucm-box">
-    <div class="ucm-icon">📝</div>
-    <div class="ucm-title">Request Cancel Booking</div>
-    <div class="ucm-sub">សរសេរហេតុផលហេតុអ្វីចង់ Cancel<br>Admin នឹង Review ហើយ Reply ភ្លាម</div>
-    <div class="ucm-booking-info" id="ucm-booking-info"></div>
-    <label class="ucm-label">ហេតុផល / Reason for Cancellation</label>
-    <textarea class="ucm-textarea" id="ucm-reason-text" placeholder="ឧ: ផែនការបានផ្លាស់ប្តូរ / Plans changed, Emergency, Wrong dates selected..."></textarea>
-    <div class="ucm-actions">
-      <button class="ucm-btn-back" onclick="closeUserCancelModal()">← ត្រឡប់</button>
-      <button class="ucm-btn-send" onclick="submitUserCancelRequest()">📨 ផ្ញើទៅ Admin</button>
+    <div class="text-[2.8rem] text-center mb-2.5">📝</div>
+    <div class="text-[1.15rem] font-black text-hotel-gold text-center mb-1.5" style="font-family:'Plus Jakarta Sans',sans-serif;">Request Cancel Booking</div>
+    <div class="text-[0.82rem] text-hotel-muted text-center mb-[18px] leading-[1.6]" style="font-family:'Kantumruy Pro',sans-serif;">សរសេរហេតុផលហេតុអ្វីចង់ Cancel<br>Admin នឹង Review ហើយ Reply ភ្លាម</div>
+    <div class="bg-[rgba(245,166,35,0.06)] border border-[rgba(245,166,35,0.15)] rounded-[12px] px-4 py-3 mb-4 text-[0.82rem]" id="ucm-booking-info"></div>
+    <label class="block text-[0.7rem] font-extrabold tracking-[1px] uppercase text-hotel-muted mb-[7px]">ហេតុផល / Reason for Cancellation</label>
+    <textarea id="ucm-reason-text" placeholder="ឧ: ផែនការបានផ្លាស់ប្តូរ / Plans changed, Emergency, Wrong dates selected..." class="w-full px-[15px] py-[13px] bg-white/5 border-[1.5px] border-[rgba(245,166,35,0.25)] rounded-[12px] text-white text-[0.88rem] resize-none h-[95px] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-gold focus:shadow-[0_0_0_4px_rgba(245,166,35,0.1)]" style="font-family:'Kantumruy Pro','Plus Jakarta Sans',sans-serif;"></textarea>
+    <div class="grid grid-cols-2 gap-[10px] mt-4">
+      <button class="py-[13px] rounded-[12px] bg-white/[0.07] text-hotel-muted border border-white/10 text-[0.88rem] font-bold cursor-pointer font-[inherit] transition-all duration-200 hover:bg-white/[0.12] hover:text-white" onclick="closeUserCancelModal()">← ត្រឡប់</button>
+      <button class="py-[13px] rounded-[12px] bg-hotel-gold text-hotel-primary border-0 text-[0.88rem] font-black cursor-pointer font-[inherit] transition-all duration-200 hover:opacity-[0.88] hover:-translate-y-px" onclick="submitUserCancelRequest()">📨 ផ្ញើទៅ Admin</button>
     </div>
   </div>
 </div>
@@ -1490,24 +1416,24 @@ th, td { font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif; }
 <!-- ═══ ADMIN CANCEL REVIEW MODAL ═══ -->
 <div id="admin-cancel-review-modal">
   <div class="acrm-box">
-    <div class="acrm-header">
-      <div class="acrm-title">📋 Cancel Request ពី User</div>
-      <div class="acrm-sub">User បានស្នើសុំ Cancel — Admin ត្រូវ Review</div>
+    <div class="px-6 pt-[22px] pb-4 border-b border-white/[0.07]">
+      <div class="text-[1.1rem] font-black text-hotel-gold mb-1" style="font-family:'Plus Jakarta Sans',sans-serif;">📋 Cancel Request ពី User</div>
+      <div class="text-[0.8rem] text-hotel-muted" style="font-family:'Kantumruy Pro',sans-serif;">User បានស្នើសុំ Cancel — Admin ត្រូវ Review</div>
     </div>
-    <div class="acrm-body">
+    <div class="px-6 py-5">
       <div id="acrm-booking-info"></div>
-      <div class="acrm-user-reason">
-        <div class="acrm-user-reason-label">📩 ហេតុផល Cancel ពី User</div>
-        <div class="acrm-user-reason-text" id="acrm-user-reason-text">—</div>
+      <div class="bg-[rgba(245,166,35,0.07)] border border-[rgba(245,166,35,0.2)] rounded-[12px] px-4 py-[14px] mb-[18px]">
+        <div class="text-[0.68rem] font-black tracking-[1.5px] uppercase text-hotel-gold mb-1.5">📩 ហេតុផល Cancel ពី User</div>
+        <div class="text-[0.88rem] text-white/90 leading-[1.6]" id="acrm-user-reason-text" style="font-family:'Kantumruy Pro',sans-serif;">—</div>
       </div>
       <div id="acrm-no-reason-wrap" style="display:none;">
-        <label class="acrm-label">✍️ ហេតុផល NO Cancel (ផ្ញើទៅ User)</label>
-        <textarea class="acrm-textarea show" id="acrm-no-reason-text" placeholder="ឧ: ការកក់ Confirmed ហើយ មិនអាច Cancel / Booking already confirmed, payment processed..."></textarea>
+        <label class="block text-[0.7rem] font-extrabold tracking-[1px] uppercase text-hotel-muted mt-[14px] mb-[7px]">✍️ ហេតុផល NO Cancel (ផ្ញើទៅ User)</label>
+        <textarea class="acrm-textarea show w-full px-[15px] py-[13px] bg-white/5 border-[1.5px] border-[rgba(233,69,96,0.25)] rounded-[12px] text-white text-[0.88rem] resize-none h-[85px] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-accent focus:shadow-[0_0_0_4px_rgba(233,69,96,0.1)]" id="acrm-no-reason-text" placeholder="ឧ: ការកក់ Confirmed ហើយ មិនអាច Cancel / Booking already confirmed, payment processed..." style="font-family:'Kantumruy Pro','Plus Jakarta Sans',sans-serif;"></textarea>
       </div>
     </div>
-    <div class="acrm-actions">
-      <button class="acrm-btn-no" onclick="adminReviewCancelNo()">❌ NO — មិន Cancel</button>
-      <button class="acrm-btn-ok" onclick="adminReviewCancelOK()">✅ OK — យល់ព្រម Cancel</button>
+    <div class="grid grid-cols-2 gap-[10px] px-6 pb-6 mt-1">
+      <button class="acrm-btn-no py-[13px] rounded-[12px] bg-[rgba(233,69,96,0.12)] text-hotel-accent border border-[rgba(233,69,96,0.3)] text-[0.88rem] font-extrabold cursor-pointer font-[inherit] transition-all duration-200 hover:bg-[rgba(233,69,96,0.25)]" onclick="adminReviewCancelNo()">❌ NO — មិន Cancel</button>
+      <button class="py-[13px] rounded-[12px] bg-green-500 text-white border-0 text-[0.88rem] font-black cursor-pointer font-[inherit] transition-all duration-200 hover:opacity-[0.88]" onclick="adminReviewCancelOK()">✅ OK — យល់ព្រម Cancel</button>
     </div>
   </div>
 </div>
@@ -1515,15 +1441,15 @@ th, td { font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif; }
 <!-- ═══ CANCEL REASON MODAL ═══ -->
 <div id="cancel-reason-modal">
   <div class="crm-box">
-    <div class="crm-icon">❌</div>
-    <div class="crm-title">Cancel / Reject Booking?</div>
-    <div class="crm-sub">Admin ត្រូវសរសេរហេតុផល Cancel ដើម្បីផ្ញើទៅ User<br>Please write a reason to send to the guest.</div>
-    <div class="crm-booking-info" id="crm-booking-info"></div>
-    <label class="crm-reason-label">ហេតុផល Cancel / Reason for Cancellation</label>
-    <textarea class="crm-textarea" id="crm-reason-text" placeholder="ឧទាហរណ៍: បន្ទប់ជួសជុលបន្ទាន់ / Room under urgent repair, Double booking error, Maintenance required..."></textarea>
-    <div class="crm-actions">
-      <button class="crm-btn-back" onclick="closeCancelReasonModal()">← ត្រឡប់ / Back</button>
-      <button class="crm-btn-confirm" onclick="confirmCancelWithReason()">❌ Cancel Booking</button>
+    <div class="text-[3rem] text-center mb-3">❌</div>
+    <div class="text-[1.2rem] font-black text-red-400 text-center mb-1.5" style="font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;">Cancel / Reject Booking?</div>
+    <div class="text-[0.82rem] text-hotel-muted text-center mb-5 leading-[1.6]" style="font-family:'Kantumruy Pro',sans-serif;">Admin ត្រូវសរសេរហេតុផល Cancel ដើម្បីផ្ញើទៅ User<br>Please write a reason to send to the guest.</div>
+    <div class="bg-[rgba(233,69,96,0.06)] border border-[rgba(233,69,96,0.15)] rounded-[12px] px-4 py-[14px] mb-5 text-[0.82rem]" id="crm-booking-info"></div>
+    <label class="block text-[0.72rem] font-extrabold tracking-[1px] uppercase text-hotel-muted mb-2 font-[inherit]">ហេតុផល Cancel / Reason for Cancellation</label>
+    <textarea id="crm-reason-text" placeholder="ឧទាហរណ៍: បន្ទប់ជួសជុលបន្ទាន់ / Room under urgent repair, Double booking error, Maintenance required..." class="w-full px-4 py-[14px] bg-white/5 border-[1.5px] border-[rgba(233,69,96,0.25)] rounded-[12px] text-white text-[0.9rem] resize-none h-[100px] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-accent focus:shadow-[0_0_0_4px_rgba(233,69,96,0.12)]" style="font-family:'Kantumruy Pro','Plus Jakarta Sans',sans-serif;"></textarea>
+    <div class="grid grid-cols-2 gap-3 mt-5">
+      <button class="py-[14px] rounded-[12px] bg-white/[0.07] text-hotel-muted border border-white/10 text-[0.9rem] font-bold cursor-pointer font-[inherit] transition-all duration-200 hover:bg-white/[0.12] hover:text-white" onclick="closeCancelReasonModal()">← ត្រឡប់ / Back</button>
+      <button class="py-[14px] rounded-[12px] bg-hotel-accent text-white border-0 text-[0.9rem] font-extrabold cursor-pointer font-[inherit] transition-all duration-200 hover:opacity-[0.88] hover:-translate-y-px" onclick="confirmCancelWithReason()">❌ Cancel Booking</button>
     </div>
   </div>
 </div>
@@ -1531,43 +1457,43 @@ th, td { font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif; }
 <!-- ═══ ROOM MANAGEMENT MODAL ═══ -->
 <div id="room-mgmt-modal">
   <div class="rmm-box">
-    <div class="rmm-header">
-      <div class="rmm-title" id="rmm-title">➕ Add New Room</div>
-      <button class="rmm-close" onclick="closeRoomMgmtModal()">✕</button>
+    <div class="flex items-center justify-between px-6 py-[22px] border-b border-white/[0.07] sticky top-0 z-[2] rounded-t-[24px]" style="background:linear-gradient(145deg,#16213E,#0F3460);">
+      <div class="text-[1.1rem] font-black" id="rmm-title" style="font-family:'Plus Jakarta Sans',sans-serif;">➕ Add New Room</div>
+      <button class="size-[34px] rounded-full bg-white/[0.08] border border-white/[0.12] text-white text-base cursor-pointer flex items-center justify-center transition-all duration-200 font-[inherit]" onclick="closeRoomMgmtModal()">✕</button>
     </div>
-    <div class="rmm-body">
+    <div class="p-6">
       <input type="hidden" id="rmm-mode" value="add">
       <input type="hidden" id="rmm-room-id" value="">
-      <div class="rmm-row">
-        <div class="rmm-field"><label>ឈ្មោះខ្មែរ / Khmer Name</label><input type="text" id="rmm-name" placeholder="ឧ: បន្ទប់ VIP"></div>
-        <div class="rmm-field"><label>English Name</label><input type="text" id="rmm-name-en" placeholder="e.g. VIP Room"></div>
+      <div class="grid grid-cols-2 gap-[14px]">
+        <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2 font-[inherit]">ឈ្មោះខ្មែរ / Khmer Name</label><input type="text" id="rmm-name" placeholder="ឧ: បន្ទប់ VIP" class="w-full px-4 py-3 bg-white/5 border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.9rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-teal focus:shadow-[0_0_0_4px_rgba(15,163,177,0.12)]"></div>
+        <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2 font-[inherit]">English Name</label><input type="text" id="rmm-name-en" placeholder="e.g. VIP Room" class="w-full px-4 py-3 bg-white/5 border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.9rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-teal focus:shadow-[0_0_0_4px_rgba(15,163,177,0.12)]"></div>
       </div>
-      <div class="rmm-row">
-        <div class="rmm-field"><label>💲 Price / Night ($)</label><input type="number" id="rmm-price" placeholder="e.g. 80" min="1"></div>
-        <div class="rmm-field"><label>🎭 Icon (Emoji)</label><input type="text" id="rmm-icon" placeholder="e.g. 🛏️ ❄️ 🌟 👑"></div>
+      <div class="grid grid-cols-2 gap-[14px]">
+        <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2 font-[inherit]">💲 Price / Night ($)</label><input type="number" id="rmm-price" placeholder="e.g. 80" min="1" class="w-full px-4 py-3 bg-white/5 border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.9rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-teal focus:shadow-[0_0_0_4px_rgba(15,163,177,0.12)]"></div>
+        <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2 font-[inherit]">🎭 Icon (Emoji)</label><input type="text" id="rmm-icon" placeholder="e.g. 🛏️ ❄️ 🌟 👑" class="w-full px-4 py-3 bg-white/5 border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.9rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-teal focus:shadow-[0_0_0_4px_rgba(15,163,177,0.12)]"></div>
       </div>
-      <div class="rmm-field"><label>📝 Description</label><textarea id="rmm-desc" placeholder="e.g. AC, TV, mini-fridge, private bathroom..."></textarea></div>
-      <div class="rmm-field">
-        <label>🖼️ Image</label>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <input type="text" id="rmm-img" placeholder="https://images.unsplash.com/..." style="flex:1;">
-          <label for="rmm-img-file" style="padding:11px 16px;border-radius:12px;background:rgba(15,163,177,0.15);color:var(--teal);border:1.5px solid rgba(15,163,177,0.35);font-size:0.82rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s;" onmouseover="this.style.background='rgba(15,163,177,0.28)'" onmouseout="this.style.background='rgba(15,163,177,0.15)'">📁 Upload</label>
-          <input type="file" id="rmm-img-file" accept="image/*" style="display:none;" onchange="handleRoomImageUpload(event)">
+      <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2 font-[inherit]">📝 Description</label><textarea id="rmm-desc" placeholder="e.g. AC, TV, mini-fridge, private bathroom..." class="w-full px-4 py-3 bg-white/5 border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.9rem] font-[inherit] outline-none transition-all duration-200 resize-none h-[70px] placeholder:text-hotel-muted focus:border-hotel-teal focus:shadow-[0_0_0_4px_rgba(15,163,177,0.12)]"></textarea></div>
+      <div class="mb-4">
+        <label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2 font-[inherit]">🖼️ Image</label>
+        <div class="flex gap-2 items-center">
+          <input type="text" id="rmm-img" placeholder="https://images.unsplash.com/..." class="flex-1 px-4 py-3 bg-white/5 border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.9rem] font-[inherit] outline-none transition-all duration-200 placeholder:text-hotel-muted focus:border-hotel-teal focus:shadow-[0_0_0_4px_rgba(15,163,177,0.12)]">
+          <label for="rmm-img-file" class="px-4 py-[11px] rounded-[12px] bg-[rgba(15,163,177,0.15)] text-hotel-teal border-[1.5px] border-[rgba(15,163,177,0.35)] text-[0.82rem] font-bold cursor-pointer whitespace-nowrap transition-all duration-200 hover:bg-[rgba(15,163,177,0.28)]">📁 Upload</label>
+          <input type="file" id="rmm-img-file" accept="image/*" class="hidden" onchange="handleRoomImageUpload(event)">
         </div>
-        <div id="rmm-img-preview" style="display:none;margin-top:10px;border-radius:10px;overflow:hidden;border:1.5px solid rgba(255,255,255,0.1);max-height:140px;">
-          <img id="rmm-img-preview-img" src="" alt="Preview" style="width:100%;max-height:140px;object-fit:cover;display:block;">
+        <div id="rmm-img-preview" style="display:none;" class="mt-[10px] rounded-[10px] overflow-hidden border-[1.5px] border-white/10 max-h-[140px]">
+          <img id="rmm-img-preview-img" src="" alt="Preview" class="w-full max-h-[140px] object-cover block">
         </div>
       </div>
-      <div class="rmm-field"><label>✅ Availability</label>
-        <select id="rmm-avail">
+      <div class="mb-4"><label class="block text-[0.72rem] font-bold tracking-[0.8px] uppercase text-hotel-muted mb-2 font-[inherit]">✅ Availability</label>
+        <select id="rmm-avail" class="w-full px-4 py-3 bg-white/5 border-[1.5px] border-white/10 rounded-[12px] text-white text-[0.9rem] font-[inherit] outline-none transition-all duration-200 appearance-none focus:border-hotel-teal focus:shadow-[0_0_0_4px_rgba(15,163,177,0.12)]">
           <option value="true">✅ Available (ទំនេរ)</option>
           <option value="false">❌ Unavailable</option>
         </select>
       </div>
     </div>
-    <div class="rmm-actions">
-      <button class="rmm-btn-cancel" onclick="closeRoomMgmtModal()">✕ Cancel</button>
-      <button class="rmm-btn-save" onclick="saveRoomMgmt()" id="rmm-save-btn">💾 Save Room</button>
+    <div class="flex gap-[10px] px-6 pb-6">
+      <button class="flex-1 py-[13px] rounded-[12px] bg-white/[0.07] text-hotel-muted border border-white/10 font-bold cursor-pointer font-[inherit] transition-all duration-200 hover:bg-white/[0.12] hover:text-white" onclick="closeRoomMgmtModal()">✕ Cancel</button>
+      <button class="flex-[2] py-[13px] rounded-[12px] bg-hotel-teal text-white border-0 font-extrabold cursor-pointer font-[inherit] transition-all duration-200 hover:opacity-[0.88]" onclick="saveRoomMgmt()" id="rmm-save-btn">💾 Save Room</button>
     </div>
   </div>
 </div>
