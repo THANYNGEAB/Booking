@@ -12,13 +12,15 @@ class Invoice extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
-        'id', 'booking_id', 'client_name', 'room_name', 'amount',
-        'checkin_date', 'checkout_date', 'nights', 'status', 'issued_at',
+        'id', 'booking_id', 'client_name', 'room_name',
+        'checkin_date', 'checkout_date', 'checkin_time', 'checkout_time',
+        'nights', 'price_per_night', 'amount', 'status', 'issued_at',
     ];
 
     protected function casts(): array
     {
         return [
+            'price_per_night' => 'decimal:2',
             'amount' => 'decimal:2',
             'checkin_date' => 'date',
             'checkout_date' => 'date',

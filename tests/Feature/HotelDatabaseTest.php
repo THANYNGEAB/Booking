@@ -117,10 +117,11 @@ test('invoice is created on booking confirmation', function () {
         'booking_id' => $booking->id,
         'client_name' => $booking->guest_name,
         'room_name' => $booking->room_name,
-        'amount' => $booking->amount,
         'checkin_date' => $booking->checkin_date,
         'checkout_date' => $booking->checkout_date,
         'nights' => $booking->nights,
+        'price_per_night' => $booking->price_per_night,
+        'amount' => $booking->amount,
         'status' => 'paid',
         'issued_at' => now(),
     ]);
@@ -134,11 +135,11 @@ test('notification belongs to booking and admin', function () {
     $booking = Booking::factory()->create();
 
     $notification = Notification::create([
-        'id' => 'N' . time(),
+        'id' => 'N'.time(),
         'admin_id' => $admin->id,
         'booking_id' => $booking->id,
         'type' => 'new_booking',
-        'message' => '🆕 New booking ' . $booking->id,
+        'message' => '🆕 New booking '.$booking->id,
         'is_read' => false,
         'created_at' => now(),
     ]);
