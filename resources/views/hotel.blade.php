@@ -90,11 +90,6 @@ body {
 }
 .room-card-hero:hover { transform:translateY(-6px); border-color:var(--accent); box-shadow:0 16px 40px rgba(233,69,96,0.2); }
 .room-card-hero:hover img { transform:scale(1.08); }
-.room-icon { font-size:2.5rem; margin-bottom:12px; }
-.room-name { font-size:0.92rem; font-weight:700; font-family:'Kantumruy Pro',sans-serif; }
-.room-price { font-size:1.4rem; font-weight:900; color:var(--accent); margin-top:8px; }
-.room-sub { font-size:0.75rem; color:var(--muted); font-family:'Kantumruy Pro',sans-serif; margin-top:2px; }
-.room-badge { position:absolute; top:14px; right:14px; background:var(--gold); color:var(--primary); padding:3px 10px; border-radius:20px; font-size:0.65rem; font-weight:900; }
 
 
 /* ─── HERO FEATURE CARDS ─── */
@@ -318,7 +313,6 @@ tr:hover td { background:rgba(255,255,255,0.02); }
 .action-reject:hover { background:#EF4444; color:white; }
 
 /* Rooms management */
-.rooms-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
 .room-manage-card {
   background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
   border-radius:16px; padding:22px; position:relative;
