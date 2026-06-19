@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan *)",
+      "mcp__laravel-boost__get-absolute-url",
+      "mcp__laravel-boost__database-schema",
+      "Bash(vendor/bin/pint *)",
+      "mcp__laravel-boost__browser-logs",
+      "Bash(xargs cat)",
+      "Bash(php -l /Users/thany/Herd/Admin168/resources/views/hotel.blade.php)",
+      "Bash(node *)",
+      "Bash(./vendor/bin/pest *)",
+      "Bash(php *)",
+      "Bash(curl *)",
+      "Bash(grep -E \"style=|innerHTML|\\\\`|color:|background:|border:\")",
+      "Bash(awk *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('deps:', list\\(d.get\\('dependencies',{}\\).keys\\(\\)\\)\\); print\\('devdeps:', list\\(d.get\\('devDependencies',{}\\).keys\\(\\)\\)\\)\")",
+      "Bash(npm run *)",
+      "Bash(git *)",
+      "Bash(grep *)",
+      "Bash(\" | head -20)",
+      "Bash(python3 *)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "laravel-boost"
+  ]
+}
