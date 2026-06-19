@@ -2979,7 +2979,9 @@ function renderMyBookings() {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
         <div style="flex:1;">
           <div class="mbc-room">${b.roomIcon} ${b.roomName}</div>
-          <div class="mbc-dates">📅 ${b.checkin} → ${b.checkout} · ${b.nights} nights</div>
+          <div class="mbc-dates">✅ Check-in &nbsp;: ${fmtDate(b.checkin)} ⏰ 10:00 AM</div>
+          <div class="mbc-dates">🚪 Check-out : ${fmtDate(b.checkout)} ⏰ 10:00 AM</div>
+          <div class="mbc-dates">🌙 ${b.nights} night${b.nights > 1 ? 's' : ''} &nbsp;·&nbsp; 💵 $${b.amount}</div>
           <div style="margin-top:8px;"><span class="status-pill ${sClass}">${sLabel}</span></div>
           ${cancelReasonHtml}
           ${confirmedHtml}
@@ -3004,7 +3006,6 @@ function renderMyBookings() {
           </div>` : ''}
           ${refundHtml}
         </div>
-        <div class="mbc-amount" style="flex-shrink:0;">$${b.amount}</div>
       </div>
     </div>`;
   }).join('');
