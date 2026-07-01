@@ -28,12 +28,12 @@
     --color-accent-foreground: var(--color-white);
 
     /* Hotel booking palette — use as bg-hotel-primary, text-hotel-teal, etc. */
-    --color-hotel-primary: #1A1A2E;
-    --color-hotel-accent:  #E94560;
-    --color-hotel-gold:    #F5A623;
-    --color-hotel-teal:    #0FA3B1;
-    --color-hotel-surface: #16213E;
-    --color-hotel-card:    #0F3460;
+    --color-hotel-primary: #0A1628;
+    --color-hotel-accent:  #C9A84C;
+    --color-hotel-gold:    #E8C56D;
+    --color-hotel-teal:    #1E90FF;
+    --color-hotel-surface: #0D1F3C;
+    --color-hotel-card:    #132743;
     --color-hotel-muted:   #94A3B8;
 }
 

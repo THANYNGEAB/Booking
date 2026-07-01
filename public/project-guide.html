@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏨 Hotel Booking System — Full Code Guide</title>
+<style>
+  :root {
+    --navy: #0A1628;
+    --blue: #1E90FF;
+    --gold: #C9A84C;
+    --green: #27AE60;
+    --red: #E74C3C;
+    --muted: #8899AA;
+    --surface: #0D1F3C;
+    --card: #132743;
+    --white: #F0F4FF;
+    --code-bg: #060E1A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+  }
+  /* ── COVER PAGE ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    background: linear-gradient(135deg, #050D1A 0%, #0A1628 50%, #0D1F3C 100%);
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(30,144,255,0.08) 0%, transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1.5px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    padding: 6px 20px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+  .cover h1 span { color: var(--gold); }
+  .cover p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 36px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .cover-meta-item { text-align: center; }
+  .cover-meta-item .num { font-size: 2rem; font-weight: 900; color: var(--gold); }
+  .cover-meta-item .lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .cover-stack {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px;
+  }
+  .tag {
+    padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+  }
+  .tag-blue  { background: rgba(30,144,255,0.15);  color: #60B3FF; border: 1px solid rgba(30,144,255,0.3); }
+  .tag-gold  { background: rgba(201,168,76,0.15);  color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .tag-green { background: rgba(39,174,96,0.15);   color: #5AE88A; border: 1px solid rgba(39,174,96,0.3); }
+  .tag-red   { background: rgba(231,76,60,0.15);   color: #F08070; border: 1px solid rgba(231,76,60,0.3); }
+  /* ── LAYOUT ── */
+  .page { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 260px; flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 0;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  .sidebar-logo {
+    padding: 0 20px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 16px;
+    font-size: 0.85rem; font-weight: 800; color: var(--gold);
+  }
+  .sidebar a {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 20px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem; font-weight: 600;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+  }
+  .sidebar a:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+  .sidebar a.active { color: var(--gold); border-left-color: var(--gold); background: rgba(201,168,76,0.07); }
+  .sidebar-section {
+    font-size: 0.62rem; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.25);
+    padding: 16px 20px 6px; margin-top: 8px;
+  }
+  .content { flex: 1; padding: 48px 56px; max-width: 960px; }
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 80px; scroll-margin-top: 32px; }
+  .section-label {
+    font-size: 0.65rem; font-weight: 900; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2); }
+  h2 { font-size: 2rem; font-weight: 900; margin-bottom: 16px; color: var(--white); }
+  h3 { font-size: 1.2rem; font-weight: 800; margin: 32px 0 12px; color: var(--white); }
+  h4 { font-size: 0.95rem; font-weight: 800; margin: 20px 0 8px; color: var(--gold); }
+  p { color: rgba(240,244,255,0.8); margin-bottom: 14px; font-size: 0.95rem; }
+  /* ── CODE BLOCKS ── */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 20px 22px;
+    overflow-x: auto;
+    margin: 14px 0 22px;
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+  code { font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+  p code, li code {
+    background: rgba(30,144,255,0.12);
+    border: 1px solid rgba(30,144,255,0.2);
+    padding: 2px 7px; border-radius: 5px;
+    font-size: 0.82rem; color: #80C8FF;
+  }
+  /* Syntax colors */
+  .kw  { color: #569CD6; }
+  .st  { color: #CE9178; }
+  .cm  { color: #6A9955; font-style: italic; }
+  .fn  { color: #DCDCAA; }
+  .cl  { color: #4EC9B0; }
+  .nm  { color: #B5CEA8; }
+  .op  { color: #C586C0; }
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 22px 24px; margin-bottom: 16px;
+  }
+  .card-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 8px; color: var(--gold); }
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.88rem; }
+  th {
+    text-align: left; padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+    color: var(--muted); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--blue); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  /* ── STEP BLOCKS ── */
+  .step-block {
+    border-left: 3px solid var(--blue);
+    padding: 14px 20px;
+    background: rgba(30,144,255,0.05);
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+  }
+  .step-block.gold { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .step-block.green { border-color: var(--green); background: rgba(39,174,96,0.05); }
+  .step-block.red { border-color: var(--red); background: rgba(231,76,60,0.05); }
+  .step-num {
+    font-size: 0.65rem; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 5px;
+  }
+  .step-num.blue { color: var(--blue); }
+  .step-num.gold { color: var(--gold); }
+  .step-num.green { color: var(--green); }
+  .step-num.red { color: var(--red); }
+  ul, ol { padding-left: 22px; color: rgba(240,244,255,0.8); font-size: 0.95rem; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+  /* ── FLOW DIAGRAM ── */
+  .flow {
+    display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+    margin: 20px 0; background: var(--code-bg); border-radius: 12px; padding: 20px;
+  }
+  .flow-step {
+    background: var(--card); border: 1.5px solid rgba(201,168,76,0.25);
+    border-radius: 10px; padding: 10px 16px; text-align: center;
+    font-size: 0.78rem; font-weight: 700; min-width: 90px;
+  }
+  .flow-step .icon { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .flow-arrow { color: var(--gold); font-size: 1.2rem; padding: 0 8px; font-weight: 900; }
+  /* ── PRINT ── */
+  @media print {
+    .sidebar { display: none; }
+    .content { max-width: 100%; padding: 24px; }
+    pre { font-size: 0.72rem; }
+  }
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .content { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ COVER PAGE ══════════════ -->
+<div class="cover" id="cover">
+  <div style="position:relative;z-index:1;width:100%;">
+    <div class="cover-badge">Final Year Project Demo — Code Documentation</div>
+    <h1>🏨 Hotel Room Booking<br><span>System — Full Guide</span></h1>
+    <p>Complete step-by-step explanation of every file, every function, and every database table. Written for teachers, reviewers, and future developers.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="num">7</div><div class="lbl">Database Tables</div></div>
+      <div class="cover-meta-item"><div class="num">6</div><div class="lbl">Laravel Models</div></div>
+      <div class="cover-meta-item"><div class="num">5</div><div class="lbl">Booking Steps</div></div>
+      <div class="cover-meta-item"><div class="num">3885</div><div class="lbl">Lines of Code</div></div>
+      <div class="cover-meta-item"><div class="num">2</div><div class="lbl">Languages (KH/EN)</div></div>
+    </div>
+    <div class="cover-stack">
+      <span class="tag tag-red">Laravel 13</span>
+      <span class="tag tag-blue">Livewire 4</span>
+      <span class="tag tag-blue">Tailwind CSS 4</span>
+      <span class="tag tag-gold">PHP 8.5</span>
+      <span class="tag tag-green">MySQL</span>
+      <span class="tag tag-gold">Fortify Auth</span>
+      <span class="tag tag-blue">Vanilla JS</span>
+      <span class="tag tag-green">QR Payment</span>
+    </div>
+    <div style="margin-top:40px;">
+      <a href="#overview" style="display:inline-block;padding:14px 36px;background:var(--gold);color:#0A1628;border-radius:30px;font-weight:900;text-decoration:none;font-size:0.95rem;">📖 Read the Guide ↓</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN LAYOUT ══════════════ -->
+<div class="page">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">🏨 Hotel Booking Guide</div>
+  <div class="sidebar-section">Overview</div>
+  <a href="#overview">📋 Project Overview</a>
+  <a href="#tech">⚙️ Tech Stack</a>
+  <a href="#structure">📁 File Structure</a>
+  <div class="sidebar-section">Database</div>
+  <a href="#migrations">🗄️ All Tables</a>
+  <a href="#models">📦 Models</a>
+  <a href="#seeders">🌱 Seeders</a>
+  <div class="sidebar-section">Backend</div>
+  <a href="#routes">🛣️ Routes</a>
+  <a href="#auth">🔐 Authentication</a>
+  <div class="sidebar-section">Frontend</div>
+  <a href="#html-structure">🏗️ HTML Structure</a>
+  <a href="#booking-steps">📝 5 Booking Steps</a>
+  <a href="#js-data">💾 JS Data Layer</a>
+  <a href="#js-functions">⚡ JS Functions</a>
+  <div class="sidebar-section">Features</div>
+  <a href="#admin-panel">👑 Admin Panel</a>
+  <a href="#qr-payment">📲 QR Payment</a>
+  <a href="#calendar">📅 Calendar Picker</a>
+  <a href="#cancel">❌ Cancel System</a>
+  <div class="sidebar-section">Demo</div>
+  <a href="#demo-accounts">👤 Demo Accounts</a>
+  <a href="#flow">🔄 Full Flow</a>
+</nav>
+
+<!-- CONTENT -->
+<main class="content">
+
+<!-- ══ 1. OVERVIEW ══ -->
+<section class="section" id="overview">
+  <div class="section-label">Step 1</div>
+  <h2>📋 Project Overview</h2>
+  <p>This is a <strong>Hotel Room Booking Demo System</strong> built as a Final Year Project. It allows guests to browse rooms, book online, pay via QR code, and track their bookings. Admins can approve or reject bookings and manage rooms.</p>
+  <p>The entire booking experience lives in <strong>one main page</strong> (<code>hotel.blade.php</code>) — 3,885 lines of HTML, CSS, and JavaScript. The booking form runs in the browser using <strong>localStorage</strong> as a demo database. Laravel handles authentication only.</p>
+
+  <div class="flow">
+    <div class="flow-step"><span class="icon">👤</span>Guest visits</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="icon">🔐</span>Login / Register</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="icon">🛏️</span>Pick Room</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="icon">📅</span>Pick Dates</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="icon">📲</span>QR Pay</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="icon">👑</span>Admin Review</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="icon">✅</span>Confirmed</div>
+  </div>
+
+  <h3>What the System Can Do</h3>
+  <table>
+    <tr><th>Feature</th><th>Description</th></tr>
+    <tr><td>Room Browsing</td><td>4 room types with beach/ocean images, prices, and availability badges</td></tr>
+    <tr><td>Date Picker</td><td>Custom interactive calendar — blocks already-booked dates in red</td></tr>
+    <tr><td>Double-Booking Guard</td><td>Checks 3 times (step 1, step 3, step 4) to prevent overlapping bookings</td></tr>
+    <tr><td>QR Payment</td><td>Generates a KHQR code — supports ABA, ACLEDA, Wing, Pi Pay</td></tr>
+    <tr><td>Camera Scan</td><td>Opens webcam to scan QR. Auto-simulates after 3 seconds in demo mode</td></tr>
+    <tr><td>Admin Dashboard</td><td>Booking table, Accept/Reject, room toggle, calendar view, notifications</td></tr>
+    <tr><td>Cancel Requests</td><td>User requests cancel with reason — Admin approves or refuses</td></tr>
+    <tr><td>Invoice</td><td>Auto-generated when Admin confirms a booking</td></tr>
+    <tr><td>Bilingual UI</td><td>Full Khmer + English — toggle button switches all text</td></tr>
+  </table>
+</section>
+
+<!-- ══ 2. TECH STACK ══ -->
+<section class="section" id="tech">
+  <div class="section-label">Step 2</div>
+  <h2>⚙️ Tech Stack</h2>
+
+  <table>
+    <tr><th>Technology</th><th>Version</th><th>What it does</th></tr>
+    <tr><td>PHP</td><td>8.5</td><td>Server-side language — runs Laravel</td></tr>
+    <tr><td>Laravel</td><td>v13</td><td>Main framework — routing, auth, database, models</td></tr>
+    <tr><td>Livewire</td><td>v4</td><td>Reactive PHP components (used for auth/settings pages)</td></tr>
+    <tr><td>Flux UI</td><td>v2</td><td>Pre-built Livewire UI components (modals, buttons, forms)</td></tr>
+    <tr><td>Tailwind CSS</td><td>v4</td><td>Utility-first CSS — styles all HTML elements</td></tr>
+    <tr><td>Fortify</td><td>v1</td><td>Laravel authentication backend (login, register, 2FA, passkeys)</td></tr>
+    <tr><td>MySQL</td><td>—</td><td>Relational database — stores all hotel data</td></tr>
+    <tr><td>Vanilla JS</td><td>ES2020</td><td>All booking logic, modals, calendar, admin panel</td></tr>
+    <tr><td>jsQR</td><td>1.4.0</td><td>QR code scanning library (via camera)</td></tr>
+    <tr><td>Vite</td><td>—</td><td>Bundles CSS/JS for production</td></tr>
+    <tr><td>Pest</td><td>v4</td><td>Testing framework — feature and unit tests</td></tr>
+  </table>
+</section>
+
+<!-- ══ 3. FILE STRUCTURE ══ -->
+<section class="section" id="structure">
+  <div class="section-label">Step 3</div>
+  <h2>📁 File Structure</h2>
+  <p>Only the important files you need to know:</p>
+<pre><code>Admin168/
+├── <span class="cl">app/</span>
+│   ├── <span class="cl">Models/</span>
+│   │   ├── <span class="fn">User.php</span>          <span class="cm">← Guest & Admin accounts</span>
+│   │   ├── <span class="fn">Room.php</span>          <span class="cm">← Hotel room types</span>
+│   │   ├── <span class="fn">Booking.php</span>       <span class="cm">← Every booking record</span>
+│   │   ├── <span class="fn">Invoice.php</span>       <span class="cm">← Auto invoice per booking</span>
+│   │   ├── <span class="fn">Payment.php</span>       <span class="cm">← QR payment records</span>
+│   │   ├── <span class="fn">CancelRequest.php</span> <span class="cm">← User cancel requests</span>
+│   │   └── <span class="fn">RoomDate.php</span>      <span class="cm">← Per-day room blocking</span>
+│
+├── <span class="cl">database/</span>
+│   ├── <span class="cl">migrations/</span>        <span class="cm">← Creates all DB tables</span>
+│   └── <span class="cl">seeders/</span>
+│       ├── <span class="fn">DatabaseSeeder.php</span> <span class="cm">← Creates demo users + sample booking</span>
+│       └── <span class="fn">RoomSeeder.php</span>     <span class="cm">← Creates 4 room types</span>
+│
+├── <span class="cl">resources/views/</span>
+│   └── <span class="fn">hotel.blade.php</span>    <span class="cm">← MAIN FILE — entire booking system (3885 lines)</span>
+│
+├── <span class="cl">routes/</span>
+│   └── <span class="fn">web.php</span>            <span class="cm">← URL routing</span>
+│
+└── <span class="cl">resources/css/</span>
+    └── <span class="fn">app.css</span>            <span class="cm">← Tailwind config + hotel color palette</span></code></pre>
+</section>
+
+<!-- ══ 4. DATABASE TABLES ══ -->
+<section class="section" id="migrations">
+  <div class="section-label">Step 4</div>
+  <h2>🗄️ All Database Tables</h2>
+  <p>There are <strong>7 tables</strong> in the database. Each table is created by a migration file in <code>database/migrations/</code>.</p>
+
+  <!-- users -->
+  <div class="card">
+    <div class="card-title">① users — stores all accounts (guests + admin)</div>
+    <table>
+      <tr><th>Column</th><th>Type</th><th>Purpose</th></tr>
+      <tr><td>id</td><td>bigint</td><td>Auto ID number</td></tr>
+      <tr><td>name</td><td>string</td><td>Full name of the user</td></tr>
+      <tr><td>email</td><td>string</td><td>Login email (must be unique)</td></tr>
+      <tr><td>password</td><td>string</td><td>Hashed password (bcrypt)</td></tr>
+      <tr><td>role</td><td>string</td><td>'admin' or 'user'</td></tr>
+      <tr><td>phone</td><td>string?</td><td>Phone number (optional)</td></tr>
+      <tr><td>email_verified_at</td><td>timestamp?</td><td>When email was verified</td></tr>
+      <tr><td>deleted_at</td><td>timestamp?</td><td>Soft delete — account not really deleted</td></tr>
+    </table>
+  </div>
+
+  <!-- rooms -->
+  <div class="card">
+    <div class="card-title">② rooms — hotel room types</div>
+    <table>
+      <tr><th>Column</th><th>Type</th><th>Purpose</th></tr>
+      <tr><td>id</td><td>bigint</td><td>Auto ID</td></tr>
+      <tr><td>name</td><td>string</td><td>Room name in Khmer (e.g. បន្ទប់ AC)</td></tr>
+      <tr><td>name_en</td><td>string?</td><td>Room name in English (e.g. AC Room)</td></tr>
+      <tr><td>icon</td><td>string(10)</td><td>Emoji icon (🛏️ ❄️ 🌟 👑)</td></tr>
+      <tr><td>price</td><td>decimal</td><td>Price per night in USD</td></tr>
+      <tr><td>price_unit</td><td>string</td><td>Always 'night'</td></tr>
+      <tr><td>description</td><td>string?</td><td>Short room description</td></tr>
+      <tr><td>image_url</td><td>string?</td><td>Unsplash photo URL for room card</td></tr>
+      <tr><td>available</td><td>boolean</td><td>Admin can toggle room on/off</td></tr>
+    </table>
+  </div>
+
+  <!-- bookings -->
+  <div class="card">
+    <div class="card-title">③ bookings — every booking record (most important table)</div>
+    <table>
+      <tr><th>Column</th><th>Type</th><th>Purpose</th></tr>
+      <tr><td>id</td><td>string(20)</td><td>Custom ID like BK-1001, BK-1002</td></tr>
+      <tr><td>user_id</td><td>FK → users</td><td>Who made the booking</td></tr>
+      <tr><td>room_id</td><td>FK → rooms</td><td>Which room was booked</td></tr>
+      <tr><td>guest_name</td><td>string</td><td>Name entered in the form</td></tr>
+      <tr><td>guest_email</td><td>string</td><td>Email entered in the form</td></tr>
+      <tr><td>guest_phone</td><td>string?</td><td>Phone entered in the form</td></tr>
+      <tr><td>guests_count</td><td>tinyint</td><td>Number of guests (1–5+)</td></tr>
+      <tr><td>room_name</td><td>string</td><td>Copy of room name at booking time</td></tr>
+      <tr><td>room_icon</td><td>string</td><td>Copy of room emoji at booking time</td></tr>
+      <tr><td>checkin_date</td><td>date</td><td>Check-in date</td></tr>
+      <tr><td>checkout_date</td><td>date</td><td>Check-out date</td></tr>
+      <tr><td>nights</td><td>tinyint</td><td>Number of nights (checkout - checkin)</td></tr>
+      <tr><td>price_per_night</td><td>decimal</td><td>Price per night at booking time</td></tr>
+      <tr><td>amount</td><td>decimal</td><td>Total = price_per_night × nights</td></tr>
+      <tr><td>status</td><td>enum</td><td>'pending' → 'paid' → 'confirmed' or 'cancelled'</td></tr>
+      <tr><td>decided_by</td><td>FK → users?</td><td>Admin who confirmed/cancelled</td></tr>
+      <tr><td>decided_at</td><td>timestamp?</td><td>When admin made the decision</td></tr>
+      <tr><td>admin_note</td><td>string?</td><td>Admin's note when rejecting</td></tr>
+      <tr><td>note</td><td>text?</td><td>Guest's special requests</td></tr>
+    </table>
+    <p style="margin-top:10px;font-size:0.82rem;color:var(--gold);">⚠️ Booking status flow: <strong>pending → paid → confirmed</strong> (or cancelled at any point)</p>
+  </div>
+
+  <!-- invoices -->
+  <div class="card">
+    <div class="card-title">④ invoices — auto-generated when Admin confirms</div>
+    <table>
+      <tr><th>Column</th><th>Type</th><th>Purpose</th></tr>
+      <tr><td>id</td><td>string(20)</td><td>Like INV-1001</td></tr>
+      <tr><td>booking_id</td><td>FK → bookings</td><td>One invoice per booking</td></tr>
+      <tr><td>client_name</td><td>string</td><td>Guest name</td></tr>
+      <tr><td>room_name</td><td>string</td><td>Room name</td></tr>
+      <tr><td>checkin_date / checkout_date</td><td>date</td><td>Stay dates</td></tr>
+      <tr><td>checkin_time / checkout_time</td><td>string(5)?</td><td>Like '10:00'</td></tr>
+      <tr><td>nights</td><td>tinyint</td><td>Length of stay</td></tr>
+      <tr><td>price_per_night / amount</td><td>decimal</td><td>Pricing info</td></tr>
+      <tr><td>status</td><td>enum</td><td>'paid', 'refunded', or 'void'</td></tr>
+      <tr><td>issued_at</td><td>timestamp?</td><td>When the invoice was created</td></tr>
+    </table>
+  </div>
+
+  <!-- payments -->
+  <div class="card">
+    <div class="card-title">⑤ payments — QR payment records</div>
+    <table>
+      <tr><th>Column</th><th>Type</th><th>Purpose</th></tr>
+      <tr><td>booking_id</td><td>FK → bookings</td><td>Which booking was paid</td></tr>
+      <tr><td>amount</td><td>decimal</td><td>Amount paid in USD</td></tr>
+      <tr><td>method</td><td>string</td><td>'KHQR', 'KHQR-Demo'</td></tr>
+      <tr><td>reference_no</td><td>string?</td><td>Bank reference number</td></tr>
+      <tr><td>qr_data</td><td>string?</td><td>QR code content</td></tr>
+      <tr><td>status</td><td>string</td><td>'success', 'failed'</td></tr>
+      <tr><td>paid_at</td><td>datetime?</td><td>When payment was made</td></tr>
+    </table>
+  </div>
+
+  <!-- cancel_requests -->
+  <div class="card">
+    <div class="card-title">⑥ cancel_requests — user cancel requests</div>
+    <table>
+      <tr><th>Column</th><th>Type</th><th>Purpose</th></tr>
+      <tr><td>booking_id</td><td>FK → bookings</td><td>Which booking to cancel</td></tr>
+      <tr><td>user_id</td><td>FK → users</td><td>Who requested the cancel</td></tr>
+      <tr><td>user_reason</td><td>text</td><td>Reason typed by the guest</td></tr>
+      <tr><td>status</td><td>enum</td><td>'pending', 'approved', 'refused'</td></tr>
+      <tr><td>admin_reason</td><td>text?</td><td>Admin's note when refusing</td></tr>
+      <tr><td>reviewed_by</td><td>FK → users?</td><td>Which admin reviewed it</td></tr>
+      <tr><td>reviewed_at</td><td>timestamp?</td><td>When admin reviewed</td></tr>
+    </table>
+  </div>
+
+  <!-- room_dates -->
+  <div class="card">
+    <div class="card-title">⑦ room_dates — per-day blocking per room</div>
+    <table>
+      <tr><th>Column</th><th>Type</th><th>Purpose</th></tr>
+      <tr><td>room_id</td><td>FK → rooms</td><td>Which room</td></tr>
+      <tr><td>booking_id</td><td>FK → bookings?</td><td>Which booking caused the block</td></tr>
+      <tr><td>date</td><td>date</td><td>The specific day being blocked</td></tr>
+      <tr><td>status</td><td>enum</td><td>'free', 'sold_out', 'maintenance'</td></tr>
+    </table>
+    <p style="margin-top:10px;font-size:0.82rem;color:var(--muted);">Unique constraint on (room_id, date) — one row per day per room. Used by calendar to show red blocked days.</p>
+  </div>
+</section>
+
+<!-- ══ 5. MODELS ══ -->
+<section class="section" id="models">
+  <div class="section-label">Step 5</div>
+  <h2>📦 Laravel Models</h2>
+  <p>Models in Laravel connect PHP code to database tables. Each model has <strong>relationships</strong> (links to other models) and <strong>casts</strong> (automatic type conversion).</p>
+
+  <h3>User Model — <code>app/Models/User.php</code></h3>
+<pre><code><span class="kw">class</span> <span class="cl">User</span> <span class="kw">extends</span> <span class="cl">Authenticatable</span>
+{
+    <span class="cm">// Traits add extra features to this class:</span>
+    <span class="kw">use</span> HasFactory;              <span class="cm">// → can create test data with factories</span>
+    <span class="kw">use</span> SoftDeletes;             <span class="cm">// → deleted users keep their DB row (safe)</span>
+    <span class="kw">use</span> TwoFactorAuthenticatable; <span class="cm">// → 2FA (Google Authenticator)</span>
+    <span class="kw">use</span> PasskeyAuthenticatable;  <span class="cm">// → login with Face ID / fingerprint</span>
+
+    <span class="cm">// Check if this user is an admin:</span>
+    <span class="kw">public function</span> <span class="fn">isAdmin</span>(): bool
+    {
+        <span class="kw">return</span> $this->role === <span class="st">'admin'</span>;
+    }
+
+    <span class="cm">// One user can have many bookings:</span>
+    <span class="kw">public function</span> <span class="fn">bookings</span>(): HasMany
+    {
+        <span class="kw">return</span> $this-><span class="fn">hasMany</span>(<span class="cl">Booking</span>::class);
+    }
+}</code></pre>
+
+  <h3>Booking Model — <code>app/Models/Booking.php</code></h3>
+<pre><code><span class="kw">class</span> <span class="cl">Booking</span> <span class="kw">extends</span> <span class="cl">Model</span>
+{
+    <span class="cm">// ID is a custom string like "BK-1001" (not auto-number)</span>
+    <span class="kw">public</span> $incrementing = <span class="kw">false</span>;
+    <span class="kw">protected</span> $keyType = <span class="st">'string'</span>;
+
+    <span class="cm">// Relationships — connects to other tables:</span>
+    <span class="kw">public function</span> <span class="fn">user</span>()     { <span class="kw">return</span> $this-><span class="fn">belongsTo</span>(<span class="cl">User</span>::class); }
+    <span class="kw">public function</span> <span class="fn">room</span>()     { <span class="kw">return</span> $this-><span class="fn">belongsTo</span>(<span class="cl">Room</span>::class); }
+    <span class="kw">public function</span> <span class="fn">payment</span>()  { <span class="kw">return</span> $this-><span class="fn">hasOne</span>(<span class="cl">Payment</span>::class); }
+    <span class="kw">public function</span> <span class="fn">invoice</span>()  { <span class="kw">return</span> $this-><span class="fn">hasOne</span>(<span class="cl">Invoice</span>::class); }
+}</code></pre>
+
+  <h3>Relationships Summary</h3>
+  <table>
+    <tr><th>From</th><th>Relationship</th><th>To</th><th>Meaning</th></tr>
+    <tr><td>User</td><td>hasMany</td><td>Booking</td><td>One user → many bookings</td></tr>
+    <tr><td>Room</td><td>hasMany</td><td>Booking</td><td>One room → many bookings</td></tr>
+    <tr><td>Booking</td><td>belongsTo</td><td>User</td><td>Booking belongs to one user</td></tr>
+    <tr><td>Booking</td><td>belongsTo</td><td>Room</td><td>Booking belongs to one room</td></tr>
+    <tr><td>Booking</td><td>hasOne</td><td>Invoice</td><td>One booking → one invoice</td></tr>
+    <tr><td>Booking</td><td>hasOne</td><td>Payment</td><td>One booking → one payment</td></tr>
+    <tr><td>CancelRequest</td><td>belongsTo</td><td>Booking</td><td>Request linked to one booking</td></tr>
+    <tr><td>RoomDate</td><td>belongsTo</td><td>Room</td><td>Date record linked to one room</td></tr>
+  </table>
+</section>
+
+<!-- ══ 6. SEEDERS ══ -->
+<section class="section" id="seeders">
+  <div class="section-label">Step 6</div>
+  <h2>🌱 Seeders (Demo Data)</h2>
+  <p>Seeders fill the database with starting data. Run with: <code>php artisan db:seed</code></p>
+
+  <h3>DatabaseSeeder — creates demo accounts + sample booking</h3>
+<pre><code><span class="cm">// Admin account (can access admin panel)</span>
+<span class="cl">User</span>::<span class="fn">create</span>([
+    <span class="st">'name'</span>     => <span class="st">'Admin'</span>,
+    <span class="st">'email'</span>    => <span class="st">'admin@demo.com'</span>,
+    <span class="st">'password'</span> => <span class="cl">Hash</span>::<span class="fn">make</span>(<span class="st">'admin'</span>),
+    <span class="st">'role'</span>     => <span class="st">'admin'</span>,
+]);
+
+<span class="cm">// Regular user (guest account)</span>
+<span class="cl">User</span>::<span class="fn">create</span>([
+    <span class="st">'name'</span>     => <span class="st">'សុខ ដារ៉ា'</span>,
+    <span class="st">'email'</span>    => <span class="st">'user@demo.com'</span>,
+    <span class="st">'password'</span> => <span class="cl">Hash</span>::<span class="fn">make</span>(<span class="st">'1234'</span>),
+    <span class="st">'role'</span>     => <span class="st">'user'</span>,
+]);</code></pre>
+
+  <h3>RoomSeeder — creates 4 room types</h3>
+<pre><code>$rooms = [
+    [<span class="st">'name'</span>=><span class="st">'បន្ទប់ធម្មតា'</span>, <span class="st">'name_en'</span>=><span class="st">'Normal Room'</span>, <span class="st">'icon'</span>=><span class="st">'🛏️'</span>, <span class="st">'price'</span>=><span class="nm">25.00</span>],
+    [<span class="st">'name'</span>=><span class="st">'បន្ទប់ AC'</span>,    <span class="st">'name_en'</span>=><span class="st">'AC Room'</span>,    <span class="st">'icon'</span>=><span class="st">'❄️'</span>,  <span class="st">'price'</span>=><span class="nm">45.00</span>],
+    [<span class="st">'name'</span>=><span class="st">'Deluxe Room'</span>, <span class="st">'name_en'</span>=><span class="st">'Deluxe Room'</span>, <span class="st">'icon'</span>=><span class="st">'🌟'</span>, <span class="st">'price'</span>=><span class="nm">70.00</span>],
+    [<span class="st">'name'</span>=><span class="st">'Suite VIP'</span>,   <span class="st">'name_en'</span>=><span class="st">'Suite VIP'</span>,   <span class="st">'icon'</span>=><span class="st">'👑'</span>, <span class="st">'price'</span>=><span class="nm">120.00</span>],
+];</code></pre>
+</section>
+
+<!-- ══ 7. ROUTES ══ -->
+<section class="section" id="routes">
+  <div class="section-label">Step 7</div>
+  <h2>🛣️ Routes</h2>
+  <p>Routes tell Laravel which URL shows which page. File: <code>routes/web.php</code></p>
+<pre><code><span class="cm">// Main hotel booking page (no login required)</span>
+<span class="cl">Route</span>::<span class="fn">view</span>(<span class="st">'/'</span>, <span class="st">'hotel'</span>)-><span class="fn">name</span>(<span class="st">'home'</span>);
+
+<span class="cm">// Welcome page</span>
+<span class="cl">Route</span>::<span class="fn">view</span>(<span class="st">'/welcome'</span>, <span class="st">'welcome'</span>)-><span class="fn">name</span>(<span class="st">'welcome'</span>);
+
+<span class="cm">// Dashboard — only for logged-in + verified users</span>
+<span class="cl">Route</span>::<span class="fn">middleware</span>([<span class="st">'auth'</span>, <span class="st">'verified'</span>])-><span class="fn">group</span>(<span class="kw">function</span> () {
+    <span class="cl">Route</span>::<span class="fn">view</span>(<span class="st">'dashboard'</span>, <span class="st">'dashboard'</span>)-><span class="fn">name</span>(<span class="st">'dashboard'</span>);
+});</code></pre>
+
+  <p>There are <strong>no API routes</strong> for booking. The booking form runs entirely in JavaScript using localStorage as a demo database. This is by design for a presentation demo.</p>
+</section>
+
+<!-- ══ 8. AUTH ══ -->
+<section class="section" id="auth">
+  <div class="section-label">Step 8</div>
+  <h2>🔐 Authentication System</h2>
+  <p>The project uses <strong>Laravel Fortify</strong> for authentication. Fortify registers all auth routes automatically. The hotel page has its own <em>in-page</em> login modal that uses Fortify's login endpoint.</p>
+
+  <h3>Auth Features Enabled</h3>
+  <ul>
+    <li><strong>Login</strong> — email + password</li>
+    <li><strong>Register</strong> — name, email, password</li>
+    <li><strong>Forgot Password</strong> — email reset link</li>
+    <li><strong>Email Verification</strong> — verify before accessing dashboard</li>
+    <li><strong>Two-Factor Auth (2FA)</strong> — Google Authenticator TOTP</li>
+    <li><strong>Passkeys</strong> — Face ID / fingerprint login</li>
+    <li><strong>Profile Settings</strong> — update name, email, password</li>
+  </ul>
+
+  <h3>Hotel Page — In-Page Login Modal</h3>
+  <p>When a guest clicks "Book Now" without being logged in, a modal appears over the page. After login, the booking continues from where they left off (<code>pendingGoStep</code> variable stores where to resume).</p>
+<pre><code><span class="cm">// When user tries to go to step 2 without login:</span>
+<span class="kw">if</span> (n >= <span class="nm">2</span> && !currentUser) {
+    pendingGoStep = n;        <span class="cm">// remember where to go after login</span>
+    <span class="fn">showAuth</span>(<span class="st">'login'</span>);       <span class="cm">// open the login modal</span>
+    <span class="kw">return</span>;
+}</code></pre>
+</section>
+
+<!-- ══ 9. HTML STRUCTURE ══ -->
+<section class="section" id="html-structure">
+  <div class="section-label">Step 9</div>
+  <h2>🏗️ HTML Structure of hotel.blade.php</h2>
+  <p>The file is split into these major sections:</p>
+
+  <table>
+    <tr><th>Lines</th><th>Section</th><th>What's in it</th></tr>
+    <tr><td>1–620</td><td>CSS Styles</td><td>All custom CSS variables, animations, and component styles</td></tr>
+    <tr><td>621–686</td><td>Hero Slideshow + Nav</td><td>10 background images, navigation bar with login/admin buttons</td></tr>
+    <tr><td>687–753</td><td>Hero Section</td><td>Title, CTA buttons, 4 feature cards, status bar</td></tr>
+    <tr><td>754–1040</td><td>Booking Form</td><td>5-step booking wizard (room → info → confirm → pay → done)</td></tr>
+    <tr><td>1041–1089</td><td>Gallery Section</td><td>7 beach/ocean room photos in a grid layout</td></tr>
+    <tr><td>1090+</td><td>Features, Footer</td><td>App feature cards, footer with links</td></tr>
+    <tr><td>~1200+</td><td>Admin Panel</td><td>Booking table, room management, calendar, notifications</td></tr>
+    <tr><td>~1600+</td><td>My Account Panel</td><td>User's bookings, cancel request button</td></tr>
+    <tr><td>~1700+</td><td>All Modals</td><td>Auth, cancel request, admin review, room schedule, confirm dialog</td></tr>
+    <tr><td>~1800+</td><td>JavaScript</td><td>All booking logic, admin functions, camera, calendar</td></tr>
+  </table>
+
+  <h3>CSS Color Variables (Theme)</h3>
+<pre><code><span class="cm">/* These control the entire color theme */</span>
+:root {
+  --primary: #0A1628;  <span class="cm">/* dark navy background */</span>
+  --accent:  #C9A84C;  <span class="cm">/* gold — buttons, highlights */</span>
+  --gold:    #E8C56D;  <span class="cm">/* soft gold — prices, warnings */</span>
+  --teal:    #1E90FF;  <span class="cm">/* blue — check-in, calendar */</span>
+  --green:   #27AE60;  <span class="cm">/* emerald — confirmed, available */</span>
+  --surface: #0D1F3C;  <span class="cm">/* booking section background */</span>
+  --card:    #132743;  <span class="cm">/* card backgrounds */</span>
+  --muted:   #94A3B8;  <span class="cm">/* grey text */</span>
+  --white:   #FFFFFF;  <span class="cm">/* white text */</span>
+}</code></pre>
+</section>
+
+<!-- ══ 10. 5 BOOKING STEPS ══ -->
+<section class="section" id="booking-steps">
+  <div class="section-label">Step 10</div>
+  <h2>📝 The 5 Booking Steps</h2>
+
+  <div class="step-block">
+    <div class="step-num blue">Step 1 — Choose Room + Pick Dates</div>
+    <ul>
+      <li>Calendar shows the current month with blocked dates in red</li>
+      <li>Guest clicks a day for <strong>check-in</strong>, clicks again for <strong>check-out</strong></li>
+      <li>Room cards update instantly — booked rooms show "Booked" badge</li>
+      <li>Guest selects one room card</li>
+    </ul>
+  </div>
+
+  <div class="step-block gold">
+    <div class="step-num gold">Step 2 — Personal Information</div>
+    <ul>
+      <li>Name, Email, Phone, Number of Guests, Special Note</li>
+      <li>Name and Email are pre-filled from the logged-in user's account</li>
+      <li>A date summary at top shows the selected room + dates from Step 1</li>
+    </ul>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num blue">Step 3 — Confirm Booking</div>
+    <ul>
+      <li>Shows full summary: room, dates, nights, price, total</li>
+      <li>Another double-booking check runs here before proceeding</li>
+      <li>Yellow warning: "Booking will be pending until Admin approves"</li>
+    </ul>
+  </div>
+
+  <div class="step-block green">
+    <div class="step-num green">Step 4 — QR Payment</div>
+    <ul>
+      <li>A KHQR code is drawn on canvas (fake but realistic-looking)</li>
+      <li>Guest can open camera to scan, or click "Demo Pay" to skip</li>
+      <li>Camera auto-simulates a successful scan after 3 seconds</li>
+      <li>5-minute timeout: if no scan → Payment Failed screen</li>
+      <li>On success: booking status becomes 'paid', admin gets notified</li>
+    </ul>
+  </div>
+
+  <div class="step-block green">
+    <div class="step-num green">Step 5 — Success Screen</div>
+    <ul>
+      <li>Shows booking ID, room, dates, amount in both Khmer and English</li>
+      <li>Status shows ⏳ Pending — waiting for Admin to confirm</li>
+      <li>Buttons: Book Another Room, Go to My Account</li>
+    </ul>
+  </div>
+
+  <h3>goStep() — The Function That Controls Steps</h3>
+<pre><code><span class="kw">function</span> <span class="fn">goStep</span>(n) {
+  <span class="cm">// If not logged in — show login modal first</span>
+  <span class="kw">if</span> (n >= <span class="nm">2</span> && !currentUser) { pendingGoStep = n; <span class="fn">showAuth</span>(<span class="st">'login'</span>); <span class="kw">return</span>; }
+
+  <span class="cm">// Step 1 → 2: validate room + dates selected</span>
+  <span class="kw">if</span> (n === <span class="nm">2</span>) {
+    <span class="kw">if</span> (!selectedRoom) { <span class="fn">showToast</span>(<span class="st">'⚠️ Please select a room!'</span>, <span class="kw">true</span>); <span class="kw">return</span>; }
+    <span class="kw">if</span> (!ci)           { <span class="fn">showToast</span>(<span class="st">'⚠️ Please pick check-in date!'</span>, <span class="kw">true</span>); <span class="kw">return</span>; }
+    <span class="kw">if</span> (<span class="fn">isRoomBooked</span>(selectedRoom.id, ci, co)) { <span class="cm">/* block! */</span> }
+  }
+
+  <span class="cm">// Step 3: validate name + email + final double-booking check</span>
+  <span class="cm">// Step 4: createBooking() + renderQR()</span>
+  <span class="cm">// Step 5: buildSuccessBox()</span>
+
+  <span class="cm">// Show the correct panel:</span>
+  document.<span class="fn">getElementById</span>(<span class="st">'panel'</span> + n).<span class="fn">classList</span>.<span class="fn">add</span>(<span class="st">'active'</span>);
+  <span class="fn">updateStepUI</span>(n);
+}</code></pre>
+</section>
+
+<!-- ══ 11. JS DATA LAYER ══ -->
+<section class="section" id="js-data">
+  <div class="section-label">Step 11</div>
+  <h2>💾 JavaScript Data Layer (DB Object)</h2>
+  <p>The booking system stores all data in the browser's <strong>localStorage</strong> inside a single object called <code>DB</code>. This is a demo approach — no API calls are needed.</p>
+
+<pre><code><span class="cm">// The DB object structure:</span>
+<span class="kw">let</span> DB = {
+  users:          [],   <span class="cm">// registered users { id, name, email, password, role }</span>
+  rooms:          [],   <span class="cm">// 4 room types — loaded from PHP @json(rooms)</span>
+  bookings:       [],   <span class="cm">// all bookings { id, userId, roomId, checkin, checkout, ... }</span>
+  payments:       [],   <span class="cm">// QR payment records { bookingId, amount, method, paidAt }</span>
+  cancelRequests: [],   <span class="cm">// cancel requests { bookingId, userId, reason, status }</span>
+  notifications:  [],   <span class="cm">// admin notifications { id, bookingId, msg, read }</span>
+  roomDates:      {},   <span class="cm">// booked date ranges per room { "r1": [{checkin, checkout}] }</span>
+  nextBookingId:  1001, <span class="cm">// auto-increment for BK-XXXX</span>
+};</code></pre>
+
+  <h3>Saving to localStorage</h3>
+<pre><code><span class="kw">function</span> <span class="fn">saveToStorage</span>() {
+  localStorage.<span class="fn">setItem</span>(<span class="st">'hotelDB'</span>, <span class="cl">JSON</span>.<span class="fn">stringify</span>(DB));
+}
+
+<span class="kw">function</span> <span class="fn">loadFromStorage</span>() {
+  <span class="kw">const</span> saved = localStorage.<span class="fn">getItem</span>(<span class="st">'hotelDB'</span>);
+  <span class="kw">if</span> (saved) DB = <span class="cl">JSON</span>.<span class="fn">parse</span>(saved);
+}</code></pre>
+
+  <p>The rooms array is synced from the PHP database at page load:</p>
+<pre><code><span class="cm">// In hotel.blade.php — PHP passes DB rooms to JavaScript:</span>
+DB.rooms = @json($rooms);  <span class="cm">← This is a Blade directive — PHP → JS</span></code></pre>
+</section>
+
+<!-- ══ 12. JS FUNCTIONS ══ -->
+<section class="section" id="js-functions">
+  <div class="section-label">Step 12</div>
+  <h2>⚡ Key JavaScript Functions</h2>
+
+  <h3>Double-Booking Prevention</h3>
+<pre><code><span class="kw">function</span> <span class="fn">isRoomBooked</span>(roomId, ci, co) {
+  <span class="cm">// Get all bookings for this room that are NOT cancelled</span>
+  <span class="kw">const</span> bookings = DB.bookings.<span class="fn">filter</span>(b =>
+    b.roomId === roomId &&
+    b.status !== <span class="st">'cancelled'</span>
+  );
+  <span class="cm">// Check if ANY existing booking overlaps with ci → co</span>
+  <span class="kw">return</span> bookings.<span class="fn">some</span>(b => {
+    <span class="kw">return</span> <span class="kw">new</span> <span class="cl">Date</span>(ci) < <span class="kw">new</span> <span class="cl">Date</span>(b.checkout) &&
+           <span class="kw">new</span> <span class="cl">Date</span>(co) > <span class="kw">new</span> <span class="cl">Date</span>(b.checkin);
+  });
+}
+<span class="cm">// This check runs 3 times: at Step 1→2, Step 2→3, and Step 3→4</span></code></pre>
+
+  <h3>Create Booking</h3>
+<pre><code><span class="kw">function</span> <span class="fn">createBooking</span>() {
+  <span class="kw">const</span> nights = <span class="fn">calcNights</span>();
+  <span class="kw">const</span> total  = selectedRoom.price * nights;
+  <span class="kw">const</span> bid    = <span class="st">'BK-'</span> + DB.nextBookingId++;
+
+  <span class="kw">const</span> booking = {
+    id:        bid,
+    userId:    currentUser.id,
+    roomId:    selectedRoom.id,
+    roomName:  selectedRoom.name,
+    checkin:   ci,
+    checkout:  co,
+    nights:    nights,
+    amount:    total,
+    status:    <span class="st">'pending'</span>,      <span class="cm">// starts as pending</span>
+    createdAt: <span class="kw">new</span> <span class="cl">Date</span>().<span class="fn">toLocaleString</span>()
+  };
+
+  DB.bookings.<span class="fn">push</span>(booking);
+  <span class="fn">saveToStorage</span>();
+}</code></pre>
+
+  <h3>Toast Notifications</h3>
+<pre><code><span class="kw">function</span> <span class="fn">showToast</span>(msg, isError = <span class="kw">false</span>) {
+  <span class="kw">const</span> t = document.<span class="fn">getElementById</span>(<span class="st">'toast'</span>);
+  t.textContent = msg;
+  t.className   = <span class="st">'toast'</span> + (isError ? <span class="st">' err'</span> : <span class="st">''</span>);
+  t.classList.<span class="fn">add</span>(<span class="st">'show'</span>);
+  <span class="fn">setTimeout</span>(() => t.classList.<span class="fn">remove</span>(<span class="st">'show'</span>), <span class="nm">2800</span>);
+}
+<span class="cm">// Green toast for success, red toast for errors</span></code></pre>
+
+  <h3>Language Switch (Khmer ↔ English)</h3>
+<pre><code><span class="kw">const</span> translations = {
+  km: { <span class="st">'book-now'</span>: <span class="st">'កក់បន្ទប់ឥឡូវ'</span>, <span class="st">'login'</span>: <span class="st">'ចូល'</span>, ... },
+  en: { <span class="st">'book-now'</span>: <span class="st">'Book Now'</span>,          <span class="st">'login'</span>: <span class="st">'Login'</span>, ... }
+};
+
+<span class="kw">function</span> <span class="fn">setLang</span>(lang) {
+  currentLang = lang;
+  <span class="cm">// Update all elements with data-km / data-en attributes</span>
+  document.<span class="fn">querySelectorAll</span>(<span class="st">'[data-km]'</span>).<span class="fn">forEach</span>(el => {
+    el.textContent = lang === <span class="st">'km'</span> ? el.dataset.km : el.dataset.en;
+  });
+}</code></pre>
+</section>
+
+<!-- ══ 13. ADMIN PANEL ══ -->
+<section class="section" id="admin-panel">
+  <div class="section-label">Step 13</div>
+  <h2>👑 Admin Panel</h2>
+  <p>The admin panel is a full dashboard hidden inside the same page. Only visible when logged in as admin. It has 3 main tabs:</p>
+
+  <h3>Tab 1 — Bookings Management</h3>
+  <ul>
+    <li>Table showing all bookings: guest name, room, dates, amount, status</li>
+    <li><strong>Accept button</strong> — changes status to 'confirmed', auto-creates an invoice, sends notification to guest</li>
+    <li><strong>Reject button</strong> — shows a reason input, then changes status to 'cancelled'</li>
+    <li>Cancel request badge — if user requested cancel, admin sees it and can approve/refuse</li>
+  </ul>
+
+  <h3>Admin Accept Function</h3>
+<pre><code><span class="kw">function</span> <span class="fn">adminAccept</span>(bookingId) {
+  <span class="kw">const</span> b = DB.bookings.<span class="fn">find</span>(x => x.id === bookingId);
+  b.status = <span class="st">'confirmed'</span>;
+
+  <span class="cm">// Auto-create invoice</span>
+  DB.invoices = DB.invoices || [];
+  DB.invoices.<span class="fn">push</span>({
+    id:        <span class="st">'INV-'</span> + bookingId,
+    bookingId: bookingId,
+    amount:    b.amount,
+    issuedAt:  <span class="kw">new</span> <span class="cl">Date</span>().<span class="fn">toLocaleString</span>()
+  });
+  <span class="fn">saveToStorage</span>();
+  <span class="fn">renderAdminBookings</span>();
+}</code></pre>
+
+  <h3>Tab 2 — Room Management</h3>
+  <ul>
+    <li>4 room cards with toggle switch (Available / Unavailable)</li>
+    <li>Edit button opens a modal to change room name, price, image URL</li>
+    <li>Admin can add a new room with icon, price, description</li>
+  </ul>
+
+  <h3>Tab 3 — Calendar View</h3>
+  <ul>
+    <li>Grid showing each room as a row, each day as a column</li>
+    <li>Red cells = confirmed booking | Yellow = pending booking | Green = free</li>
+    <li>Hover over a cell to see booking details in a tooltip</li>
+    <li>Month navigation (← →) to see past and future months</li>
+  </ul>
+</section>
+
+<!-- ══ 14. QR PAYMENT ══ -->
+<section class="section" id="qr-payment">
+  <div class="section-label">Step 14</div>
+  <h2>📲 QR Payment System</h2>
+  <p>The QR payment screen has 4 states:</p>
+
+  <table>
+    <tr><th>State</th><th>ID</th><th>What happens</th></tr>
+    <tr><td>Main QR View</td><td>qr-state-main</td><td>Shows the drawn QR code + amount + payment options</td></tr>
+    <tr><td>Camera Live</td><td>qr-state-camera</td><td>Opens webcam, draws scan frame, 5-min countdown timer</td></tr>
+    <tr><td>Verifying</td><td>qr-state-verifying</td><td>Spinning loader while "processing" the payment</td></tr>
+    <tr><td>Failed</td><td>qr-state-failed</td><td>5-minute timeout expired — offers Try Again</td></tr>
+  </table>
+
+  <h3>How the QR Code is Drawn</h3>
+<pre><code><span class="kw">function</span> <span class="fn">drawFallbackQR</span>(canvas, amount) {
+  <span class="kw">const</span> ctx = canvas.<span class="fn">getContext</span>(<span class="st">'2d'</span>);
+
+  <span class="cm">// Draw white background</span>
+  ctx.fillStyle = <span class="st">'#fff'</span>; ctx.<span class="fn">fillRect</span>(<span class="nm">0</span>,<span class="nm">0</span>,<span class="nm">200</span>,<span class="nm">200</span>);
+
+  <span class="cm">// Draw 3 finder pattern squares (QR corners)</span>
+  <span class="cm">// Draw random data dots in the middle using amount as seed</span>
+  <span class="cm">// Draw "KHQR · ABA BANK" label at bottom</span>
+}
+<span class="cm">// The QR is fake but looks real — it's a visual demo only</span></code></pre>
+
+  <h3>Camera Auto-Simulate (Demo Feature)</h3>
+<pre><code><span class="cm">// When camera opens, auto-scan after 3 seconds:</span>
+camAutoSimTimer = <span class="fn">setTimeout</span>(() => {
+  <span class="kw">if</span> (!scanSucceeded) {
+    scanSucceeded = <span class="kw">true</span>;
+    <span class="fn">onCameraScanned</span>();  <span class="cm">// triggers payment success</span>
+  }
+}, <span class="nm">3000</span>);  <span class="cm">// 3000 ms = 3 seconds</span></code></pre>
+</section>
+
+<!-- ══ 15. CALENDAR ══ -->
+<section class="section" id="calendar">
+  <div class="section-label">Step 15</div>
+  <h2>📅 Custom Calendar Date Picker</h2>
+  <p>The booking form has a fully custom-built calendar (not using any library). It shows one month at a time with click-to-select check-in and check-out dates.</p>
+
+  <h3>Calendar State Object</h3>
+<pre><code><span class="kw">let</span> calPicker = {
+  year:        today.getFullYear(),
+  month:       today.getMonth(),
+  ciDate:      null,       <span class="cm">// selected check-in date</span>
+  coDate:      null,       <span class="cm">// selected check-out date</span>
+  clickCount:  0,          <span class="cm">// 0=none, 1=check-in chosen, 2=done</span>
+  focusRoomId: null,       <span class="cm">// show blocked dates for this room</span>
+};</code></pre>
+
+  <h3>Day Click Logic</h3>
+<pre><code><span class="kw">function</span> <span class="fn">calPickerDayClick</span>(dateStr) {
+  <span class="kw">const</span> dt = <span class="kw">new</span> <span class="cl">Date</span>(dateStr);
+
+  <span class="kw">if</span> (calPicker.clickCount !== <span class="nm">1</span>) {
+    <span class="cm">// First click = set check-in</span>
+    calPicker.ciDate    = dt;
+    calPicker.clickCount = <span class="nm">1</span>;
+  } <span class="kw">else</span> {
+    <span class="cm">// Second click = set check-out</span>
+    <span class="kw">if</span> (dt <= calPicker.ciDate) {
+      <span class="cm">// Clicked before check-in → restart</span>
+      calPicker.ciDate    = dt;
+      calPicker.clickCount = <span class="nm">1</span>;
+    } <span class="kw">else if</span> (<span class="fn">hasBlockedDateInRange</span>(calPicker.ciDate, dt)) {
+      <span class="cm">// Sold-out date inside range → show error, restart</span>
+      <span class="fn">showHint</span>(<span class="st">'🚫 Sold out date in range!'</span>);
+    } <span class="kw">else</span> {
+      <span class="cm">// Valid range selected!</span>
+      calPicker.coDate    = dt;
+      calPicker.clickCount = <span class="nm">0</span>;
+      <span class="fn">commitCalDates</span>();  <span class="cm">// write to hidden inputs</span>
+    }
+  }
+  <span class="fn">renderCalPicker</span>();  <span class="cm">// redraw the calendar</span>
+}</code></pre>
+
+  <h3>How Blocked Dates Work</h3>
+  <ul>
+    <li>Each room has booked date ranges stored in <code>DB.roomDates</code></li>
+    <li>When rendering the calendar, each day cell is checked: is this day inside any booking for the focused room?</li>
+    <li>If yes → cell gets class <code>sold-out</code> → red background + ✕ symbol + <code>pointer-events: none</code></li>
+    <li>The range check <code>hasBlockedDateInRange()</code> prevents selecting a range that spans over a sold-out day</li>
+  </ul>
+</section>
+
+<!-- ══ 16. CANCEL SYSTEM ══ -->
+<section class="section" id="cancel">
+  <div class="section-label">Step 16</div>
+  <h2>❌ Cancel Request System</h2>
+
+  <div class="flow" style="flex-direction:column;gap:10px;">
+    <div style="display:flex;align-items:center;gap:12px;width:100%;">
+      <div class="flow-step" style="flex:1;"><span class="icon">👤</span>User clicks "Request Cancel"</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="flex:1;"><span class="icon">✍️</span>Types cancel reason</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="flex:1;"><span class="icon">📨</span>Cancel request saved (status: pending)</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;width:100%;">
+      <div class="flow-step" style="flex:1;"><span class="icon">👑</span>Admin sees 🟡 badge on booking</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="flex:1;"><span class="icon">✅</span>Approve → booking cancelled + refund info</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="flex:1;"><span class="icon">❌</span>Refuse → user sees admin's reason</div>
+    </div>
+  </div>
+
+  <h3>Refund Info (when cancel approved)</h3>
+  <p>If Admin approves the cancel, a refund card appears in the user's My Bookings showing:</p>
+  <ul>
+    <li>Refund amount in USD</li>
+    <li>Telegram contact of Admin</li>
+    <li>Phone number</li>
+    <li>Direct "Open Telegram" button</li>
+  </ul>
+</section>
+
+<!-- ══ 17. DEMO ACCOUNTS ══ -->
+<section class="section" id="demo-accounts">
+  <div class="section-label">Step 17</div>
+  <h2>👤 Demo Accounts</h2>
+
+  <table>
+    <tr><th>Account Type</th><th>Email</th><th>Password</th><th>What they can do</th></tr>
+    <tr><td>Admin</td><td>admin@demo.com</td><td>admin</td><td>See admin panel, approve/reject bookings, manage rooms</td></tr>
+    <tr><td>Guest User 1</td><td>user@demo.com</td><td>1234</td><td>Make bookings, request cancel, view invoices</td></tr>
+    <tr><td>Guest User 2</td><td>sopha@demo.com</td><td>1234</td><td>Make bookings</td></tr>
+  </table>
+
+  <p>You can also <strong>register a new account</strong> directly on the site — click Login / Register → Register tab.</p>
+
+  <h3>Pre-loaded Sample Data</h3>
+  <p>After running <code>php artisan db:seed</code>, the database has:</p>
+  <ul>
+    <li>✅ Booking <strong>BK-1001</strong> — Suite VIP — 3 nights — $360 — Status: Confirmed</li>
+    <li>✅ Invoice <strong>INV-1001</strong> — linked to BK-1001</li>
+    <li>✅ Payment — $360 via KHQR-Demo</li>
+  </ul>
+</section>
+
+<!-- ══ 18. FULL FLOW ══ -->
+<section class="section" id="flow">
+  <div class="section-label">Step 18</div>
+  <h2>🔄 Complete System Flow (for Teachers)</h2>
+
+  <h3>Guest Flow — Step by Step</h3>
+  <ol>
+    <li>Guest opens <code>https://admin168.test</code></li>
+    <li>Hero slideshow of beach/ocean hotels plays automatically</li>
+    <li>Guest scrolls down to Booking Form (or clicks "Book Now")</li>
+    <li>Guest selects a room from 4 options</li>
+    <li>Guest picks check-in and check-out on the calendar — sold-out days are red</li>
+    <li>Clicks "Next →" — if not logged in, login modal appears</li>
+    <li>After login, guest fills personal info (name pre-filled from account)</li>
+    <li>Clicks "Next →" — sees full booking summary with total price</li>
+    <li>Clicks "Pay →" — QR code appears with the amount</li>
+    <li>Guest scans QR (or clicks "Demo Pay") — camera auto-scans in 3 seconds</li>
+    <li>Success screen shows booking ID, dates, check-in time (10:00 AM)</li>
+    <li>Admin gets a notification badge and popup alert</li>
+  </ol>
+
+  <h3>Admin Flow — Step by Step</h3>
+  <ol>
+    <li>Login as <code>admin@demo.com</code> / <code>admin</code></li>
+    <li>Click "👑 Admin Panel" button in nav bar</li>
+    <li>See notification badge with unread count</li>
+    <li>See booking in the Bookings table with status "⏳ Paid — Review"</li>
+    <li>Click <strong>Accept</strong> → booking becomes Confirmed, Invoice auto-created, guest sees ✅</li>
+    <li>Or click <strong>Reject</strong> → type reason → booking becomes Cancelled, guest sees reason</li>
+    <li>Switch to Rooms tab → toggle availability of any room on/off</li>
+    <li>Switch to Calendar tab → see all rooms' bookings in a monthly grid</li>
+  </ol>
+
+  <h3>Commands to Run the Project</h3>
+<pre><code><span class="cm"># 1. Install PHP dependencies</span>
+composer install
+
+<span class="cm"># 2. Install JS dependencies</span>
+npm install
+
+<span class="cm"># 3. Copy environment file and set DB credentials</span>
+cp .env.example .env
+php artisan key:generate
+
+<span class="cm"># 4. Create all database tables</span>
+php artisan migrate
+
+<span class="cm"># 5. Fill database with demo data</span>
+php artisan db:seed
+
+<span class="cm"># 6. Build CSS/JS assets</span>
+npm run build
+
+<span class="cm"># 7. Open in browser (Laravel Herd serves automatically)</span>
+<span class="cm"># → https://admin168.test</span></code></pre>
+
+  <div class="card" style="margin-top:32px;border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.06);">
+    <div class="card-title" style="font-size:1rem;">📌 Key Files to Show in Presentation</div>
+    <ol style="margin-top:10px;">
+      <li><code>resources/views/hotel.blade.php</code> — Main page (all UI + JS logic)</li>
+      <li><code>database/migrations/</code> — All 7 table structures</li>
+      <li><code>app/Models/Booking.php</code> — Most important model</li>
+      <li><code>database/seeders/RoomSeeder.php</code> — 4 room types</li>
+      <li><code>routes/web.php</code> — How URLs work</li>
+      <li><code>resources/css/app.css</code> — Color theme config</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<div style="border-top:1px solid rgba(255,255,255,0.06);margin-top:40px;padding:32px 0;text-align:center;color:var(--muted);font-size:0.82rem;">
+  <div style="font-size:1.5rem;margin-bottom:8px;">🏨</div>
+  <strong style="color:var(--gold);">Hotel Room Booking System</strong> — Final Year Project<br>
+  Built with Laravel 13 · Livewire 4 · Tailwind CSS 4 · PHP 8.5
+  <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <a href="/" style="padding:10px 24px;background:rgba(30,144,255,0.12);color:#60B3FF;border:1px solid rgba(30,144,255,0.3);border-radius:25px;text-decoration:none;font-weight:700;font-size:0.85rem;">← Back to Site</a>
+    <a href="/Hotel-Booking-Project.zip" download style="padding:10px 24px;background:var(--gold);color:#0A1628;border-radius:25px;text-decoration:none;font-weight:900;font-size:0.85rem;">⬇️ Download Full Project (.zip)</a>
+    <a href="javascript:window.print()" style="padding:10px 24px;background:rgba(39,174,96,0.12);color:#5AE88A;border:1px solid rgba(39,174,96,0.3);border-radius:25px;text-decoration:none;font-weight:700;font-size:0.85rem;">🖨️ Print / Save as PDF</a>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// Sidebar active link on scroll
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.sidebar a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  links.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+
+</body>
+</html>

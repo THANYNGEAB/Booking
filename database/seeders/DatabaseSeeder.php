@@ -77,6 +77,7 @@ class DatabaseSeeder extends Seeder
             'client_name' => $user->name,
             'room_name' => 'Suite VIP 👑',
             'amount' => 360.00,
+            'price_per_night' => 120.00,
             'checkin_date' => '2026-06-25',
             'checkout_date' => '2026-06-28',
             'nights' => 3,

@@ -17,7 +17,7 @@ class RoomSeeder extends Seeder
                 'price' => 25.00,
                 'price_unit' => 'night',
                 'description' => 'Fan, shared bathroom',
-                'image_url' => 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80',
+                'image_url' => 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80',
                 'available' => true,
             ],
             [
@@ -27,7 +27,7 @@ class RoomSeeder extends Seeder
                 'price' => 45.00,
                 'price_unit' => 'night',
                 'description' => 'Air-con, private bathroom',
-                'image_url' => 'https://images.unsplash.com/photo-1631049421450-348ccd7f8949?w=600&q=80',
+                'image_url' => 'https://images.unsplash.com/photo-1501117716987-66b2f85e8e50?w=600&q=80',
                 'available' => true,
             ],
             [
@@ -37,7 +37,7 @@ class RoomSeeder extends Seeder
                 'price' => 70.00,
                 'price_unit' => 'night',
                 'description' => 'AC, TV, mini-fridge',
-                'image_url' => 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80',
+                'image_url' => 'https://images.unsplash.com/photo-1566665797739-167e4b9bfcf9?w=600&q=80',
                 'available' => true,
             ],
             [
@@ -47,7 +47,7 @@ class RoomSeeder extends Seeder
                 'price' => 120.00,
                 'price_unit' => 'night',
                 'description' => 'Full luxury suite',
-                'image_url' => 'https://images.unsplash.com/photo-1578774296842-c45e472b3028?w=600&q=80',
+                'image_url' => 'https://images.unsplash.com/photo-1571003123771-bd6a098f5042?w=600&q=80',
                 'available' => true,
             ],
         ];
